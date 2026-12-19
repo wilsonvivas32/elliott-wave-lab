@@ -2,7 +2,7 @@ import type { Lang } from '../types'
 
 export type BlogCategory = 'rules' | 'fibonacci' | 'trading'
 
-export type PracticeTarget = 'ch2' | 'ch6' | 'ch7' | 'drill'
+export type PracticeTarget = 'ch2' | 'ch3' | 'ch4' | 'ch5' | 'ch6' | 'ch7' | 'drill'
 
 export type BlogFrontmatter = {
   title: string

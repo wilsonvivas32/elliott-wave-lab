@@ -1,7 +1,7 @@
 import type { BlogCategory, BlogFrontmatter, PracticeTarget } from './types'
 
 const CATEGORIES: BlogCategory[] = ['rules', 'fibonacci', 'trading']
-const PRACTICES: PracticeTarget[] = ['ch2', 'ch6', 'ch7', 'drill']
+const PRACTICES: PracticeTarget[] = ['ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'drill']
 
 function parseScalar(raw: string): string {
   const value = raw.trim()
