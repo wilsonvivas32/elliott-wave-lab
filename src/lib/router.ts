@@ -1,9 +1,12 @@
 const GH_PAGES_PREFIX = '/elliott-wave-lab'
 
-export type BlogRoute =
+export type AppRoute =
   | { kind: 'app' }
   | { kind: 'blog' }
   | { kind: 'post'; slug: string }
+  | { kind: 'contact' }
+
+export type BlogRoute = Exclude<AppRoute, { kind: 'contact' }>
 
 export function siteBase(): string {
   if (typeof window === 'undefined') return ''
@@ -36,9 +39,16 @@ export function navigateTo(path: string, replace = false) {
   else window.history.pushState({}, '', url)
 }
 
-export function parseBlogRoute(path = currentPath()): BlogRoute {
+export function parseAppRoute(path = currentPath()): AppRoute {
+  if (path === '/contact') return { kind: 'contact' }
   if (path === '/blog') return { kind: 'blog' }
   const match = path.match(/^\/blog\/([^/]+)$/)
   if (match) return { kind: 'post', slug: decodeURIComponent(match[1]) }
   return { kind: 'app' }
+}
+
+export function parseBlogRoute(path = currentPath()): BlogRoute {
+  const route = parseAppRoute(path)
+  if (route.kind === 'contact') return { kind: 'app' }
+  return route
 }

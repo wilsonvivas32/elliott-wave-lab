@@ -3,6 +3,8 @@ import { BlogIndex } from './blog/BlogIndex'
 import { BlogPost } from './blog/BlogPost'
 import { setPageMeta } from './blog/seo'
 import type { PracticeTarget } from './blog/types'
+import { ContactPage } from './contact/ContactPage'
+import { CONTACT_MAILTO } from './contact/submit'
 import { CheatSheet } from './components/CheatSheet'
 import { Chart } from './components/Chart'
 import { LanguageSwitcher } from './components/LanguageSwitcher'
@@ -15,20 +17,21 @@ import { WaveLabeler } from './games/WaveLabeler'
 import { useI18n } from './i18n/I18nContext'
 import type { MessageKey } from './i18n'
 import { applyDrill, applyResult, loadProgress, playerLevel, saveProgress } from './lib/storage'
-import { currentPath, currentSearch, navigateTo, parseBlogRoute } from './lib/router'
+import { currentPath, currentSearch, hrefFor, navigateTo, parseAppRoute } from './lib/router'
 import type { Challenge, ProgressState } from './types'
 import './App.css'
 
-type View = 'home' | 'campaign' | 'chapter' | 'play' | 'drill' | 'dash' | 'blog' | 'post'
+type View = 'home' | 'campaign' | 'chapter' | 'play' | 'drill' | 'dash' | 'blog' | 'post' | 'contact'
 
 function starsGlyph(n: number) {
   return '★★★'.slice(0, n) + '☆☆☆'.slice(0, 3 - n)
 }
 
 function viewFromLocation(): { view: View; slug: string | null; chapterId?: string; drill?: boolean } {
-  const route = parseBlogRoute()
+  const route = parseAppRoute()
   if (route.kind === 'blog') return { view: 'blog', slug: null }
   if (route.kind === 'post') return { view: 'post', slug: route.slug }
+  if (route.kind === 'contact') return { view: 'contact', slug: null }
   const params = currentSearch()
   const chapter = params.get('chapter')
   if (chapter && chapterById(chapter)) return { view: 'chapter', slug: null, chapterId: chapter }
@@ -59,6 +62,8 @@ export default function App() {
   const xpInfo = playerLevel(progress.xp)
   const accuracy = progress.accuracyTotal ? Math.round((progress.accuracyCorrect / progress.accuracyTotal) * 100) : 0
   const onBlog = view === 'blog' || view === 'post'
+  const onContact = view === 'contact'
+  const hideStats = onBlog || onContact
 
   const unlocked = (index: number) => {
     if (index <= 1) return true
@@ -104,6 +109,12 @@ export default function App() {
     setView('post')
   }
 
+  const goContact = () => {
+    navigateTo('/contact')
+    setPostSlug(null)
+    setView('contact')
+  }
+
   const openPractice = (target: PracticeTarget) => {
     if (target === 'drill') {
       startDrill()
@@ -128,6 +139,7 @@ export default function App() {
 
   useEffect(() => {
     if (view === 'blog') setPageMeta(tx('blogTitle'), tx('blogLead'))
+    else if (view === 'contact') setPageMeta(tx('contactTitle'), tx('contactMeta'))
     else if (view !== 'post') setPageMeta()
   }, [view, tx, lang])
 
@@ -180,6 +192,14 @@ export default function App() {
           >
             {tx('navBlog')}
           </button>
+          <button
+            type="button"
+            className={onContact ? 'nav active' : 'nav'}
+            onClick={goContact}
+            data-testid="nav-contact"
+          >
+            {tx('navContact')}
+          </button>
           <button type="button" className="nav" onClick={() => setCheat(true)} data-testid="open-cheat">
             {tx('navCheat')}
           </button>
@@ -187,7 +207,7 @@ export default function App() {
         <LanguageSwitcher />
       </header>
 
-      {!onBlog && (
+      {!hideStats && (
         <div className="statsbar">
           <span>
             {tx('level')} {xpInfo.level}
@@ -222,6 +242,9 @@ export default function App() {
               </button>
               <button type="button" className="ghost" onClick={goBlog} data-testid="home-blog">
                 {tx('navBlog')}
+              </button>
+              <button type="button" className="ghost" onClick={goContact} data-testid="home-contact">
+                {tx('navContact')}
               </button>
             </div>
             <p className="disclaimer">{tx('disclaimer')}</p>
@@ -469,7 +492,31 @@ export default function App() {
 
         {view === 'blog' && <BlogIndex onOpenPost={goPost} />}
         {view === 'post' && postSlug && <BlogPost slug={postSlug} onBack={goBlog} onPractice={openPractice} />}
+        {view === 'contact' && <ContactPage />}
       </main>
+      <footer className="site-footer">
+        <span>{tx('footerOwner')}</span>
+        <a
+          href={hrefFor('/blog')}
+          onClick={(event) => {
+            event.preventDefault()
+            goBlog()
+          }}
+        >
+          {tx('navBlog')}
+        </a>
+        <a
+          href={hrefFor('/contact')}
+          onClick={(event) => {
+            event.preventDefault()
+            goContact()
+          }}
+          data-testid="footer-contact"
+        >
+          {tx('navContact')}
+        </a>
+        <a href={CONTACT_MAILTO}>{tx('contactEmail')}</a>
+      </footer>
       <CheatSheet open={cheat} onClose={() => setCheat(false)} />
     </div>
   )

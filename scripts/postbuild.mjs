@@ -45,4 +45,7 @@ for (const slug of slugs) {
   writeFileSync(join(dist, 'blog', slug, 'index.html'), html)
 }
 
-console.log(`Wrote SPA shells for /blog and ${slugs.length} posts`)
+mkdirSync(join(dist, 'contact'), { recursive: true })
+writeFileSync(join(dist, 'contact', 'index.html'), html)
+
+console.log(`Wrote SPA shells for /blog, ${slugs.length} posts, and /contact`)
