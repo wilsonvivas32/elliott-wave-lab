@@ -1,7 +1,7 @@
 export const CONTACT_EMAIL = 'wilsonvivas@elliot-wave-lab.com'
 export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`
-export const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`
-export const CONTACT_SUBJECT = 'New message from Elliott Wave Lab'
+export const CONTACT_API_ENDPOINT = '/api/contact'
+export const CONTACT_TIMEOUT_MS = 15_000
 
 export type ContactPayload = {
   name: string
@@ -16,34 +16,37 @@ export function isValidEmail(value: string): boolean {
 }
 
 export async function submitContactForm(payload: ContactPayload): Promise<void> {
-  const response = await fetch(FORMSUBMIT_ENDPOINT, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-    },
-    body: JSON.stringify({
-      name: payload.name,
-      email: payload.email,
-      subject: payload.subject,
-      message: payload.message,
-      _honey: payload.honey,
-      _subject: CONTACT_SUBJECT,
-      _template: 'table',
-      _captcha: 'false',
-      _replyto: payload.email,
-    }),
-  })
+  const controller = new AbortController()
+  const timeoutId = window.setTimeout(() => controller.abort(), CONTACT_TIMEOUT_MS)
 
-  let data: { success?: string | boolean; message?: string } | null = null
   try {
-    data = (await response.json()) as { success?: string | boolean; message?: string }
-  } catch {
-    data = null
-  }
+    const response = await fetch(CONTACT_API_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        name: payload.name,
+        email: payload.email,
+        subject: payload.subject,
+        message: payload.message,
+        _honey: payload.honey,
+      }),
+      signal: controller.signal,
+    })
 
-  const ok = data?.success === true || data?.success === 'true'
-  if (!response.ok || !ok) {
-    throw new Error(data?.message || 'FormSubmit request failed')
+    let data: { ok?: boolean; error?: string } | null = null
+    try {
+      data = (await response.json()) as { ok?: boolean; error?: string }
+    } catch {
+      data = null
+    }
+
+    if (!response.ok || data?.ok !== true) {
+      throw new Error(data?.error || 'Contact request failed')
+    }
+  } finally {
+    window.clearTimeout(timeoutId)
   }
 }
