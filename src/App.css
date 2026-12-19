@@ -1,24 +1,58 @@
 .app { max-width: 1180px; margin: 0 auto; padding: 16px 16px 48px; }
 .topbar {
-  display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "brand nav lang";
+  gap: 12px;
+  align-items: center;
   background: rgba(15, 23, 41, 0.92); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px;
   position: sticky; top: 8px; z-index: 20; backdrop-filter: blur(10px);
 }
-.brand { display: flex; gap: 10px; align-items: center; background: none; border: 0; color: inherit; cursor: pointer; text-align: left; }
+.brand { display: flex; gap: 10px; align-items: center; background: none; border: 0; color: inherit; cursor: pointer; text-align: left; min-width: 0; grid-area: brand; }
 .brand small { display: block; color: var(--muted); font-size: 12px; }
 .logo {
   width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
   background: linear-gradient(135deg, #0891b2, #f59e0b); color: #041018; font-weight: 800;
+  flex-shrink: 0;
 }
-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+nav { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; min-width: 0; grid-area: nav; }
 .nav, .ghost, .primary, .choice, .lang-btn {
   border-radius: 10px; border: 1px solid var(--line); background: #10192c; color: var(--text); padding: 8px 12px; cursor: pointer;
 }
 .nav.active, .lang-btn.active, .choice.active, .primary { background: linear-gradient(135deg, #0e7490, #155e75); border-color: #22d3ee; }
 .primary { font-weight: 700; }
 .primary:disabled { opacity: 0.45; cursor: not-allowed; }
-.lang { display: flex; gap: 4px; }
-.lang-btn { min-width: 42px; font-weight: 700; }
+.lang { display: flex; gap: 6px; align-items: center; flex-shrink: 0; grid-area: lang; }
+.lang-btn {
+  min-width: 42px;
+  min-height: 36px;
+  padding: 6px 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  border-radius: 10px;
+}
+.lang-btn:hover { border-color: #3b4d6e; }
+.lang-btn.active:hover { border-color: #22d3ee; }
+.lang-btn:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+.lang-btn.active {
+  box-shadow: 0 0 0 1px #22d3ee, 0 0 14px rgba(34, 211, 238, 0.38);
+}
+.lang-flag {
+  display: block;
+  width: 30px;
+  height: 20px;
+  border-radius: 3px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.lang-btn:not(.active) .lang-flag { opacity: 0.78; }
+.lang-btn:hover .lang-flag,
+.lang-btn.active .lang-flag { opacity: 1; }
 .statsbar {
   display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0 18px; color: var(--muted); font-size: 14px;
 }
@@ -55,11 +89,31 @@ nav { display: flex; flex-wrap: wrap; gap: 6px; }
 .drawer ul { padding-left: 18px; color: #dbe7ff; }
 .play-panel { margin-top: 8px; }
 
+@media (max-width: 1100px) {
+  .topbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand lang"
+      "nav nav";
+  }
+  nav { justify-content: flex-start; }
+}
+
 @media (max-width: 860px) {
   .lesson-layout { grid-template-columns: 1fr; }
-  .topbar { position: static; }
+  .topbar {
+    position: static;
+    gap: 8px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "brand"
+      "nav"
+      "lang";
+  }
   .brand small { display: none; }
   .chart { min-width: 680px; min-height: 340px; }
-  .topbar { gap: 8px; }
   .level-list li { grid-template-columns: 1fr; }
+  .lang { justify-content: flex-end; }
+  .lang-btn { min-width: 44px; min-height: 40px; padding: 7px 8px; }
+  .lang-flag { width: 32px; height: 21px; }
 }

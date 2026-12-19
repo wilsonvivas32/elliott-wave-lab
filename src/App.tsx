@@ -5,6 +5,7 @@ import { setPageMeta } from './blog/seo'
 import type { PracticeTarget } from './blog/types'
 import { CheatSheet } from './components/CheatSheet'
 import { Chart } from './components/Chart'
+import { LanguageSwitcher } from './components/LanguageSwitcher'
 import { chapters, chapterById, chapterMaxStars, chapterStars, allLevels, levelById } from './data/curriculum'
 import { charts } from './data/scenarios'
 import { FibRsiLab } from './games/FibRsiLab'
@@ -15,17 +16,10 @@ import { useI18n } from './i18n/I18nContext'
 import type { MessageKey } from './i18n'
 import { applyDrill, applyResult, loadProgress, playerLevel, saveProgress } from './lib/storage'
 import { currentPath, currentSearch, navigateTo, parseBlogRoute } from './lib/router'
-import type { Challenge, Lang, ProgressState } from './types'
+import type { Challenge, ProgressState } from './types'
 import './App.css'
 
 type View = 'home' | 'campaign' | 'chapter' | 'play' | 'drill' | 'dash' | 'blog' | 'post'
-
-const LANGS: { id: Lang; label: string }[] = [
-  { id: 'en', label: 'EN' },
-  { id: 'es', label: 'ES' },
-  { id: 'fr', label: 'FR' },
-  { id: 'pt', label: 'PT' },
-]
 
 function starsGlyph(n: number) {
   return '★★★'.slice(0, n) + '☆☆☆'.slice(0, 3 - n)
@@ -43,7 +37,7 @@ function viewFromLocation(): { view: View; slug: string | null; chapterId?: stri
 }
 
 export default function App() {
-  const { lang, setLang, tx } = useI18n()
+  const { lang, tx } = useI18n()
   const [boot] = useState(() => {
     const loc = viewFromLocation()
     const pick = loc.drill ? allLevels[Math.floor(Math.random() * allLevels.length)] : null
@@ -190,19 +184,7 @@ export default function App() {
             {tx('navCheat')}
           </button>
         </nav>
-        <div className="lang" role="group" aria-label={tx('langLabel')} data-testid="lang-switcher">
-          {LANGS.map((l) => (
-            <button
-              key={l.id}
-              type="button"
-              className={lang === l.id ? 'lang-btn active' : 'lang-btn'}
-              onClick={() => setLang(l.id)}
-              data-testid={`lang-${l.id}`}
-            >
-              {l.label}
-            </button>
-          ))}
-        </div>
+        <LanguageSwitcher />
       </header>
 
       {!onBlog && (
