@@ -4,7 +4,7 @@ import type { MessageKey } from '../i18n'
 import { hrefFor } from '../lib/router'
 import { renderMarkdown } from './markdown'
 import { getPost } from './posts'
-import { setPageMeta } from './seo'
+import { applyPageSeo } from './seo'
 import type { PracticeTarget } from './types'
 import './blog.css'
 
@@ -33,11 +33,31 @@ export function BlogPost({ slug, onBack, onPractice }: Props) {
 
   useEffect(() => {
     if (!post) {
-      setPageMeta(tx('blogNotFound'), tx('blogNotFoundLead'))
+      applyPageSeo(
+        {
+          kind: 'post',
+          slug,
+          title: tx('blogNotFound'),
+          description: tx('blogNotFoundLead'),
+          date: '',
+          inLanguage: lang,
+        },
+        lang,
+      )
       return
     }
-    setPageMeta(post.title, post.description || post.excerpt)
-  }, [post, tx])
+    applyPageSeo(
+      {
+        kind: 'post',
+        slug: post.slug,
+        title: post.title,
+        description: post.description || post.excerpt,
+        date: post.date,
+        inLanguage: post.lang,
+      },
+      lang,
+    )
+  }, [post, tx, lang, slug])
 
   if (!post) {
     return (

@@ -1,0 +1,38 @@
+{
+  "en": {
+    "siteName": "Elliott Wave DNA Lab",
+    "homeTitle": "Elliott Wave DNA Lab",
+    "homeDescription": "Interactive Elliott Wave DNA learning and practice game in English, Spanish, French, and Portuguese.",
+    "blogTitle": "Lab blog",
+    "blogDescription": "Short, practical articles on the same rules, Fibonacci maps, RSI(13), and trade plans used in the campaign.",
+    "contactTitle": "Contact",
+    "contactDescription": "Contact Wilson Vivas at Elliott Wave DNA Lab. Send a message in English, Spanish, French, or Portuguese."
+  },
+  "es": {
+    "siteName": "Laboratorio Elliott Wave DNA",
+    "homeTitle": "Laboratorio Elliott Wave DNA",
+    "homeDescription": "Juego interactivo de aprendizaje y práctica de Elliott Wave DNA en inglés, español, francés y portugués.",
+    "blogTitle": "Blog del laboratorio",
+    "blogDescription": "Artículos breves y prácticos sobre las mismas reglas, mapas de Fibonacci, RSI(13) y planes de trading de la campaña.",
+    "contactTitle": "Contacto",
+    "contactDescription": "Contacta a Wilson Vivas en el Laboratorio Elliott Wave DNA. Envía un mensaje en inglés, español, francés o portugués."
+  },
+  "fr": {
+    "siteName": "Labo Elliott Wave DNA",
+    "homeTitle": "Labo Elliott Wave DNA",
+    "homeDescription": "Jeu interactif d’apprentissage et de pratique Elliott Wave DNA en anglais, espagnol, français et portugais.",
+    "blogTitle": "Blog du labo",
+    "blogDescription": "Articles courts et pratiques sur les mêmes règles, cartes de Fibonacci, RSI(13) et plans de trade que la campagne.",
+    "contactTitle": "Contact",
+    "contactDescription": "Contactez Wilson Vivas au Labo Elliott Wave DNA. Envoyez un message en anglais, espagnol, français ou portugais."
+  },
+  "pt": {
+    "siteName": "Laboratório Elliott Wave DNA",
+    "homeTitle": "Laboratório Elliott Wave DNA",
+    "homeDescription": "Jogo interativo de aprendizagem e prática de Elliott Wave DNA em inglês, espanhol, francês e português.",
+    "blogTitle": "Blog do laboratório",
+    "blogDescription": "Artigos curtos e práticos sobre as mesmas regras, mapas de Fibonacci, RSI(13) e planos de trade da campanha.",
+    "contactTitle": "Contato",
+    "contactDescription": "Fale com Wilson Vivas no Laboratório Elliott Wave DNA. Envie uma mensagem em inglês, espanhol, francês ou português."
+  }
+}

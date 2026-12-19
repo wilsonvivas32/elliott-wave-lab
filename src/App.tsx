@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { BlogIndex } from './blog/BlogIndex'
 import { BlogPost } from './blog/BlogPost'
-import { setPageMeta } from './blog/seo'
+import { applyPageSeo } from './blog/seo'
 import type { PracticeTarget } from './blog/types'
 import { ContactPage } from './contact/ContactPage'
 import { CONTACT_MAILTO } from './contact/submit'
@@ -138,10 +138,10 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (view === 'blog') setPageMeta(tx('blogTitle'), tx('blogLead'))
-    else if (view === 'contact') setPageMeta(tx('contactTitle'), tx('contactMeta'))
-    else if (view !== 'post') setPageMeta()
-  }, [view, tx, lang])
+    if (view === 'blog') applyPageSeo({ kind: 'blog' }, lang)
+    else if (view === 'contact') applyPageSeo({ kind: 'contact' }, lang)
+    else if (view !== 'post') applyPageSeo({ kind: 'home' }, lang)
+  }, [view, lang])
 
   const lessonChart = useMemo(() => {
     if (chapter.visual === 'cycle') return charts.cycle

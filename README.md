@@ -14,11 +14,15 @@ npm run build
 npm run preview
 ```
 
-Progress and language persist in `localStorage`. Educational use only — not investment advice.
+Progress and language persist in `localStorage`. Open any page with `?lang=en`, `?lang=es`, `?lang=fr`, or `?lang=pt` to select that language. Educational use only — not investment advice.
+
+## SEO
+
+`npm run build` writes `dist/sitemap.xml`, `dist/robots.txt`, and per-route HTML shells for `/`, `/blog`, `/blog/<slug>`, and `/contact`. Canonical URLs use `https://www.elliot-wave-lab.com`. Each public page includes `hreflang` alternates for English, Spanish, French, and Portuguese.
 
 ## Blog
 
-The site includes a `/blog` section with localized articles. Direct URLs such as `/blog` and `/blog/<slug>` work on Vercel (SPA rewrites) and GitHub Pages (static shells plus `404.html`). See [BLOG.md](./BLOG.md) to add a post.
+The site includes a `/blog` section with localized articles. Direct URLs such as `/blog` and `/blog/<slug>` work on Vercel (static shells plus SPA rewrites) and GitHub Pages (static shells plus `404.html`). See [BLOG.md](./BLOG.md) to add a post.
 
 ## Contact
 

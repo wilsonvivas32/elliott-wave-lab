@@ -63,5 +63,5 @@ Key-rules box:
 
 1. Create `src/content/blog/<slug>/en.md` and any translations.
 2. Keep the same `date`, `category`, and `practice` values across languages.
-3. Run `npm run build` and open `/blog/<slug>`.
+3. Run `npm run build` and open `/blog/<slug>`. The build also regenerates `sitemap.xml` and the post HTML shell.
 4. Commit and push to `main`.
