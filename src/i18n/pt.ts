@@ -121,7 +121,7 @@ export const pt: Messages = {
   chapterLocked: 'Conclua o capítulo anterior para desbloquear este.',
   homeCta: 'Entrar na campanha',
   homeDrill: 'Ir para a prática',
-  sourceNote: 'Currículo baseado em Elliott Wave DNA de Nicola Delic.',
+  sourceNote: 'Currículo baseado em Elliott Wave DNA de Wilson Vivas.',
   wave: 'Onda',
   motivePhase: 'Fase Motriz',
   correctivePhase: 'Fase Corretiva',

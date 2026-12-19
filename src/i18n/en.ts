@@ -119,7 +119,7 @@ export const en = {
   chapterLocked: 'Clear the previous chapter to unlock this one.',
   homeCta: 'Enter the campaign',
   homeDrill: 'Jump into drills',
-  sourceNote: 'Curriculum grounded in Elliott Wave DNA by Nicola Delic.',
+  sourceNote: 'Curriculum grounded in Elliott Wave DNA by Wilson Vivas.',
   wave: 'Wave',
   motivePhase: 'Motive Phase',
   correctivePhase: 'Corrective Phase',
