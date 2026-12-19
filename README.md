@@ -22,4 +22,12 @@ The site includes a `/blog` section with localized articles. Direct URLs such as
 
 ## Contact
 
-The `/contact` page is available in English, Spanish, French, and Portuguese. The form sends visitor messages to `wilsonvivas@elliot-wave-lab.com`. Direct visits to `/contact` use the same Vercel rewrite and GitHub Pages static-shell pattern as `/blog`.
+The `/contact` page is available in English, Spanish, French, and Portuguese. The form posts to the Vercel serverless endpoint `/api/contact`, which sends visitor messages to `wilsonvivas@elliot-wave-lab.com` through Zoho Mail SMTP. Direct visits to `/contact` use the same Vercel rewrite and GitHub Pages static-shell pattern as `/blog`. Visitors can also email `wilsonvivas@elliot-wave-lab.com` directly.
+
+Set these environment variables on the Vercel project:
+
+- `ZOHO_SMTP_PASS` (required): Zoho Mail app password for the SMTP user
+- `ZOHO_SMTP_USER` (optional, default `wilsonvivas@elliot-wave-lab.com`)
+- `ZOHO_SMTP_HOST` (optional, default `smtp.zoho.com`)
+- `ZOHO_SMTP_PORT` (optional, default `465`)
+- `CONTACT_TO_EMAIL` (optional, defaults to the SMTP user)
