@@ -15,3 +15,7 @@ npm run preview
 ```
 
 Progress and language persist in `localStorage`. Educational use only — not investment advice.
+
+## Blog
+
+The site includes a `/blog` section with localized articles. Direct URLs such as `/blog` and `/blog/<slug>` work on Vercel (SPA rewrites) and GitHub Pages (static shells plus `404.html`). See [BLOG.md](./BLOG.md) to add a post.

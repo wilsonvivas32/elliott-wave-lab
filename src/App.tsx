@@ -1,4 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { BlogIndex } from './blog/BlogIndex'
+import { BlogPost } from './blog/BlogPost'
+import { setPageMeta } from './blog/seo'
+import type { PracticeTarget } from './blog/types'
 import { CheatSheet } from './components/CheatSheet'
 import { Chart } from './components/Chart'
 import { chapters, chapterById, chapterMaxStars, chapterStars, allLevels, levelById } from './data/curriculum'
@@ -10,10 +14,11 @@ import { WaveLabeler } from './games/WaveLabeler'
 import { useI18n } from './i18n/I18nContext'
 import type { MessageKey } from './i18n'
 import { applyDrill, applyResult, loadProgress, playerLevel, saveProgress } from './lib/storage'
+import { currentPath, currentSearch, navigateTo, parseBlogRoute } from './lib/router'
 import type { Challenge, Lang, ProgressState } from './types'
 import './App.css'
 
-type View = 'home' | 'campaign' | 'chapter' | 'play' | 'drill' | 'dash'
+type View = 'home' | 'campaign' | 'chapter' | 'play' | 'drill' | 'dash' | 'blog' | 'post'
 
 const LANGS: { id: Lang; label: string }[] = [
   { id: 'en', label: 'EN' },
@@ -26,14 +31,32 @@ function starsGlyph(n: number) {
   return '★★★'.slice(0, n) + '☆☆☆'.slice(0, 3 - n)
 }
 
+function viewFromLocation(): { view: View; slug: string | null; chapterId?: string; drill?: boolean } {
+  const route = parseBlogRoute()
+  if (route.kind === 'blog') return { view: 'blog', slug: null }
+  if (route.kind === 'post') return { view: 'post', slug: route.slug }
+  const params = currentSearch()
+  const chapter = params.get('chapter')
+  if (chapter && chapterById(chapter)) return { view: 'chapter', slug: null, chapterId: chapter }
+  if (params.get('drill') === '1') return { view: 'drill', slug: null, drill: true }
+  return { view: 'home', slug: null }
+}
+
 export default function App() {
   const { lang, setLang, tx } = useI18n()
-  const [view, setView] = useState<View>('home')
-  const [chapterId, setChapterId] = useState('ch1')
-  const [levelId, setLevelId] = useState<string | null>(null)
+  const [boot] = useState(() => {
+    const loc = viewFromLocation()
+    const pick = loc.drill ? allLevels[Math.floor(Math.random() * allLevels.length)] : null
+    return { loc, pick }
+  })
+  const initial = boot.loc
+  const [view, setView] = useState<View>(initial.view)
+  const [postSlug, setPostSlug] = useState<string | null>(initial.slug)
+  const [chapterId, setChapterId] = useState(initial.chapterId ?? 'ch1')
+  const [levelId, setLevelId] = useState<string | null>(boot.pick?.id ?? null)
   const [cheat, setCheat] = useState(false)
   const [progress, setProgress] = useState<ProgressState>(() => loadProgress())
-  const [drill, setDrill] = useState<Challenge | null>(null)
+  const [drill, setDrill] = useState<Challenge | null>(boot.pick?.challenge ?? null)
   const [playKey, setPlayKey] = useState(0)
   const [confirmReset, setConfirmReset] = useState(false)
 
@@ -41,6 +64,7 @@ export default function App() {
   const level = levelId ? levelById(levelId) : undefined
   const xpInfo = playerLevel(progress.xp)
   const accuracy = progress.accuracyTotal ? Math.round((progress.accuracyCorrect / progress.accuracyTotal) * 100) : 0
+  const onBlog = view === 'blog' || view === 'post'
 
   const unlocked = (index: number) => {
     if (index <= 1) return true
@@ -65,7 +89,53 @@ export default function App() {
     setLevelId(pick.id)
     setPlayKey((k) => k + 1)
     setView('drill')
+    if (currentPath() !== '/') navigateTo('/')
   }
+
+  const goApp = (next: View) => {
+    if (currentPath() !== '/') navigateTo('/')
+    setPostSlug(null)
+    setView(next)
+  }
+
+  const goBlog = () => {
+    navigateTo('/blog')
+    setPostSlug(null)
+    setView('blog')
+  }
+
+  const goPost = (slug: string) => {
+    navigateTo(`/blog/${slug}`)
+    setPostSlug(slug)
+    setView('post')
+  }
+
+  const openPractice = (target: PracticeTarget) => {
+    if (target === 'drill') {
+      startDrill()
+      return
+    }
+    setChapterId(target)
+    setView('chapter')
+    navigateTo(`/?chapter=${target}`)
+  }
+
+  useEffect(() => {
+    const sync = () => {
+      const next = viewFromLocation()
+      setView(next.view)
+      setPostSlug(next.slug)
+      if (next.chapterId) setChapterId(next.chapterId)
+      if (next.drill) startDrill()
+    }
+    window.addEventListener('popstate', sync)
+    return () => window.removeEventListener('popstate', sync)
+  }, [])
+
+  useEffect(() => {
+    if (view === 'blog') setPageMeta(tx('blogTitle'), tx('blogLead'))
+    else if (view !== 'post') setPageMeta()
+  }, [view, tx, lang])
 
   const lessonChart = useMemo(() => {
     if (chapter.visual === 'cycle') return charts.cycle
@@ -87,7 +157,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <button type="button" className="brand" onClick={() => setView('home')}>
+        <button type="button" className="brand" onClick={() => goApp('home')}>
           <span className="logo">EW</span>
           <span>
             <strong>{tx('appName')}</strong>
@@ -95,14 +165,26 @@ export default function App() {
           </span>
         </button>
         <nav>
-          <button type="button" className={view === 'campaign' || view === 'chapter' || view === 'play' ? 'nav active' : 'nav'} onClick={() => setView('campaign')}>
+          <button
+            type="button"
+            className={view === 'campaign' || view === 'chapter' || view === 'play' ? 'nav active' : 'nav'}
+            onClick={() => goApp('campaign')}
+          >
             {tx('navCampaign')}
           </button>
           <button type="button" className={view === 'drill' ? 'nav active' : 'nav'} onClick={startDrill}>
             {tx('navDrill')}
           </button>
-          <button type="button" className={view === 'dash' ? 'nav active' : 'nav'} onClick={() => setView('dash')}>
+          <button type="button" className={view === 'dash' ? 'nav active' : 'nav'} onClick={() => goApp('dash')}>
             {tx('navDash')}
+          </button>
+          <button
+            type="button"
+            className={onBlog ? 'nav active' : 'nav'}
+            onClick={goBlog}
+            data-testid="nav-blog"
+          >
+            {tx('navBlog')}
           </button>
           <button type="button" className="nav" onClick={() => setCheat(true)} data-testid="open-cheat">
             {tx('navCheat')}
@@ -123,23 +205,25 @@ export default function App() {
         </div>
       </header>
 
-      <div className="statsbar">
-        <span>
-          {tx('level')} {xpInfo.level}
-        </span>
-        <div className="xpbar" aria-label={tx('xp')}>
-          <i style={{ width: `${(xpInfo.into / xpInfo.need) * 100}%` }} />
+      {!onBlog && (
+        <div className="statsbar">
+          <span>
+            {tx('level')} {xpInfo.level}
+          </span>
+          <div className="xpbar" aria-label={tx('xp')}>
+            <i style={{ width: `${(xpInfo.into / xpInfo.need) * 100}%` }} />
+          </div>
+          <span>
+            {tx('xp')} {progress.xp}
+          </span>
+          <span>
+            {tx('streak')} {progress.streak}
+          </span>
+          <span>
+            {tx('accuracy')} {accuracy}%
+          </span>
         </div>
-        <span>
-          {tx('xp')} {progress.xp}
-        </span>
-        <span>
-          {tx('streak')} {progress.streak}
-        </span>
-        <span>
-          {tx('accuracy')} {accuracy}%
-        </span>
-      </div>
+      )}
 
       <main>
         {view === 'home' && (
@@ -148,11 +232,14 @@ export default function App() {
             <h1>{tx('appName')}</h1>
             <p>{tx('campaignLead')}</p>
             <div className="row">
-              <button type="button" className="primary" onClick={() => setView('campaign')} data-testid="enter-campaign">
+              <button type="button" className="primary" onClick={() => goApp('campaign')} data-testid="enter-campaign">
                 {tx('homeCta')}
               </button>
               <button type="button" className="ghost" onClick={startDrill}>
                 {tx('homeDrill')}
+              </button>
+              <button type="button" className="ghost" onClick={goBlog} data-testid="home-blog">
+                {tx('navBlog')}
               </button>
             </div>
             <p className="disclaimer">{tx('disclaimer')}</p>
@@ -397,6 +484,9 @@ export default function App() {
             )}
           </section>
         )}
+
+        {view === 'blog' && <BlogIndex onOpenPost={goPost} />}
+        {view === 'post' && postSlug && <BlogPost slug={postSlug} onBack={goBlog} onPractice={openPractice} />}
       </main>
       <CheatSheet open={cheat} onClose={() => setCheat(false)} />
     </div>
