@@ -35,7 +35,7 @@ practice: ch2
 | Field | Values |
 | --- | --- |
 | `category` | `rules`, `fibonacci`, or `trading` |
-| `practice` | `ch2`, `ch6`, `ch7`, or `drill` — used by the “Practice this in the Lab” button |
+| `practice` | `ch2`, `ch3`, `ch4`, `ch5`, `ch6`, `ch7`, or `drill` — used by the “Practice this in the Lab” button |
 | `tags` | YAML list or `[comma, separated]` |
 
 ## Body
