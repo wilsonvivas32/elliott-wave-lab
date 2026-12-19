@@ -1,5 +1,6 @@
-import { createContext, useContext, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Lang } from '../types'
+import { readUrlLang, writeUrlLang } from '../lib/langUrl'
 import { loadLang, saveLang } from '../lib/storage'
 import { t, type MessageKey } from './index'
 
@@ -11,17 +12,35 @@ type Ctx = {
 
 const I18nContext = createContext<Ctx | null>(null)
 
+function resolveInitialLang(): Lang {
+  const fromUrl = readUrlLang()
+  const initial = fromUrl ?? loadLang()
+  document.documentElement.lang = initial
+  if (fromUrl) saveLang(fromUrl)
+  else if (initial !== 'en') writeUrlLang(initial)
+  return initial
+}
+
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(() => {
-    const initial = loadLang()
-    document.documentElement.lang = initial
-    return initial
-  })
+  const [lang, setLangState] = useState<Lang>(() => resolveInitialLang())
+
+  useEffect(() => {
+    const sync = () => {
+      const next = readUrlLang() ?? loadLang()
+      saveLang(next)
+      setLangState(next)
+      document.documentElement.lang = next
+    }
+    window.addEventListener('popstate', sync)
+    return () => window.removeEventListener('popstate', sync)
+  }, [])
+
   const value = useMemo<Ctx>(
     () => ({
       lang,
       setLang: (next) => {
         saveLang(next)
+        writeUrlLang(next)
         setLangState(next)
         document.documentElement.lang = next
       },

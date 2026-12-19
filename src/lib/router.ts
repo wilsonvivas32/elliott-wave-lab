@@ -1,3 +1,5 @@
+import { withLangQuery } from './langUrl'
+
 const GH_PAGES_PREFIX = '/elliott-wave-lab'
 
 export type AppRoute =
@@ -29,8 +31,12 @@ export function currentSearch(): URLSearchParams {
 
 export function hrefFor(path: string): string {
   const base = siteBase()
-  const normalized = path.startsWith('/') ? path : `/${path}`
-  return `${base}${normalized}` || '/'
+  const localized = withLangQuery(path)
+  const queryIndex = localized.indexOf('?')
+  const pathname = queryIndex >= 0 ? localized.slice(0, queryIndex) : localized
+  const search = queryIndex >= 0 ? localized.slice(queryIndex) : ''
+  const normalized = pathname.startsWith('/') ? pathname : `/${pathname}`
+  return `${base}${normalized}${search}` || '/'
 }
 
 export function navigateTo(path: string, replace = false) {
