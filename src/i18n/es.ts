@@ -121,7 +121,7 @@ export const es: Messages = {
   chapterLocked: 'Supera el capítulo anterior para desbloquear este.',
   homeCta: 'Entrar a la campaña',
   homeDrill: 'Ir a la práctica',
-  sourceNote: 'Temario basado en Elliott Wave DNA de Nicola Delic.',
+  sourceNote: 'Temario basado en Elliott Wave DNA de Wilson Vivas.',
   wave: 'Onda',
   motivePhase: 'Fase Motriz',
   correctivePhase: 'Fase Correctiva',

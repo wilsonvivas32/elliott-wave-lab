@@ -121,7 +121,7 @@ export const fr: Messages = {
   chapterLocked: 'Terminez le chapitre précédent pour débloquer celui-ci.',
   homeCta: 'Entrer dans la campagne',
   homeDrill: 'Aller à l’entraînement',
-  sourceNote: 'Programme fondé sur Elliott Wave DNA de Nicola Delic.',
+  sourceNote: 'Programme fondé sur Elliott Wave DNA de Wilson Vivas.',
   wave: 'Vague',
   motivePhase: 'Phase motrice',
   correctivePhase: 'Phase corrective',
