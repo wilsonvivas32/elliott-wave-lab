@@ -118,7 +118,7 @@ export const en = {
   pass: 'Passed',
   failStars: 'Review the lesson and retry for stars.',
   chapterLocked: 'Clear the previous chapter to unlock this one.',
-  homeCta: 'Enter the campaign',
+  homeCta: 'Enter the Lab',
   homeDrill: 'Jump into drills',
   sourceNote: 'Curriculum grounded in Elliott Wave DNA by Wilson Vivas.',
   wave: 'Wave',
@@ -363,7 +363,7 @@ export const en = {
   homeStep1Title: 'Open an interactive lesson',
   homeStep1Body:
     'Enter the campaign, pick the next unlocked chapter, and read the lesson card before you touch the chart.',
-  homeStep1Cta: 'Enter the campaign',
+  homeStep1Cta: 'Enter the Lab',
   homeStep1More:
     'Each lesson states the DNA rules in plain language and shows a labeled example. Chapter 1 starts with motive versus corrective phases. Later chapters add the three impulse rules, diagonal overlap, corrective internals, Fibonacci targets, and trade placement. Finish the previous chapter to unlock the next.',
   homeStep2Title: 'Practice on wave-counting drills',

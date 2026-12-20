@@ -120,7 +120,7 @@ export const es: Messages = {
   pass: 'Aprobado',
   failStars: 'Repasa la lección y reintenta para ganar estrellas.',
   chapterLocked: 'Supera el capítulo anterior para desbloquear este.',
-  homeCta: 'Entrar a la campaña',
+  homeCta: 'Entrar al Laboratorio',
   homeDrill: 'Ir a la práctica',
   sourceNote: 'Temario basado en Elliott Wave DNA de Wilson Vivas.',
   wave: 'Onda',
@@ -365,7 +365,7 @@ export const es: Messages = {
   homeStep1Title: 'Abre una lección interactiva',
   homeStep1Body:
     'Entra a la campaña, elige el siguiente capítulo desbloqueado y lee la ficha de lección antes de tocar el gráfico.',
-  homeStep1Cta: 'Entrar a la campaña',
+  homeStep1Cta: 'Entrar al Laboratorio',
   homeStep1More:
     'Cada lección explica las reglas ADN en lenguaje claro y muestra un ejemplo etiquetado. El capítulo 1 empieza por fase motriz frente a correctiva. Los capítulos siguientes añaden las tres reglas del impulso, el solape de las diagonales, el interior de las correcciones, los objetivos de Fibonacci y la colocación del trade. Termina el capítulo anterior para desbloquear el siguiente.',
   homeStep2Title: 'Practica con ejercicios de conteo',
