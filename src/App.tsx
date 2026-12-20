@@ -100,14 +100,19 @@ export default function App() {
     setView(next)
   }
 
+  const blogKeywordQuery = () => {
+    const keyword = currentSearch().get('keyword')?.trim()
+    return keyword ? `?keyword=${encodeURIComponent(keyword)}` : ''
+  }
+
   const goBlog = () => {
-    navigateTo('/blog')
+    navigateTo(`/blog${blogKeywordQuery()}`)
     setPostSlug(null)
     setView('blog')
   }
 
   const goPost = (slug: string) => {
-    navigateTo(`/blog/${slug}`)
+    navigateTo(`/blog/${slug}${blogKeywordQuery()}`)
     setPostSlug(slug)
     setView('post')
   }
