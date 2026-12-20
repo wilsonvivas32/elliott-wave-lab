@@ -331,6 +331,111 @@ export const en = {
   contactDirectLead: 'Write directly to Wilson Vivas. This address is the same inbox that receives the form.',
   contactHoney: 'Leave this field empty',
   footerOwner: 'Elliott Wave DNA Lab · Wilson Vivas',
+  homeHeroLead:
+    'An interactive, rules-based Elliott Wave training lab and multilingual trading blog. Train real chart pattern recognition across motive waves, corrective structures, Fibonacci relationships, and invalidation rules — then jump into the game.',
+  homeAboutEyebrow: 'The platform',
+  homeAboutTitle: 'What Elliott Wave Lab is about',
+  homeAboutLead:
+    'Elliott Wave DNA Lab is an interactive training floor for traders who want to count waves the same way they will trade them: with rules, structure, and a clear invalidation.',
+  homeAboutP1:
+    'The campaign, endless drills, and daily blog share one curriculum. You study motive and corrective phases, label live-style charts, catch counts that break a cardinal rule, and map Fibonacci and RSI confirmation before a simulated entry.',
+  homeAboutP2:
+    'Everything is available in English, Spanish, French, and Portuguese. Progress stays on this device, so you can practice without creating an account.',
+  homePillarMotiveTitle: 'Motive waves',
+  homePillarMotiveBody:
+    'Impulses, extensions, leading diagonals, and ending diagonals — the five-wave structures that travel with the larger trend.',
+  homePillarCorrectiveTitle: 'Corrective structures',
+  homePillarCorrectiveBody:
+    'Zig-zags, flats, triangles, and complex combinations. Learn to tell a pullback from a new trend before you fade the move.',
+  homePillarFibTitle: 'Fibonacci relationships',
+  homePillarFibBody:
+    'DNA retracement and expansion maps for waves 2, 3, 4, 5, and C, plus RSI(13) divergence as confirmation.',
+  homePillarInvalidTitle: 'Invalidation rules',
+  homePillarInvalidBody:
+    'Cardinal lines that kill a count: Wave 2 beyond the origin, Wave 3 as the shortest, Wave 4 overlap, and failed corrective rules.',
+  homeAboutMore: 'Deeper look at the curriculum',
+  homeAboutMoreBody:
+    'Seven chapters follow Elliott Wave DNA by Wilson Vivas: market phases, impulses, diagonals, zig-zags and flats, triangles and complex corrections, Fibonacci and RSI, then Conservative versus Aggressive execution. Each chapter opens with a lesson card and a labeled chart, then unlocks playable levels. The cheat sheet keeps the same rules one click away while you work.',
+  homeHowEyebrow: 'A simple path',
+  homeHowTitle: 'How to use it',
+  homeHowLead:
+    'Start with the game. The four steps below are the loop that builds a reliable count: lesson, drill, review, and a short daily read.',
+  homeStep1Title: 'Open an interactive lesson',
+  homeStep1Body:
+    'Enter the campaign, pick the next unlocked chapter, and read the lesson card before you touch the chart.',
+  homeStep1Cta: 'Enter the campaign',
+  homeStep1More:
+    'Each lesson states the DNA rules in plain language and shows a labeled example. Chapter 1 starts with motive versus corrective phases. Later chapters add the three impulse rules, diagonal overlap, corrective internals, Fibonacci targets, and trade placement. Finish the previous chapter to unlock the next.',
+  homeStep2Title: 'Practice on wave-counting drills',
+  homeStep2Body:
+    'Play the chapter levels or jump into endless drills: Wave Labeler, Pattern Hunter, Fibonacci & RSI Lab, and Trade Simulator.',
+  homeStep2Cta: 'Jump into drills',
+  homeStep2More:
+    'Labeler levels ask you to click swing highs and lows in order. Pattern Hunter asks you to name the structure or click the wave that breaks a rule. Fibonacci and RSI labs test the DNA maps. The Trade Simulator asks you to choose Conservative or Aggressive, place entry, stop, and target, then step the next candles. Endless Drill pulls a random chart from every chapter and raises the XP multiplier as your streak grows.',
+  homeStep3Title: 'Track progress on this device',
+  homeStep3Body:
+    'XP, mastery stars, streaks, accuracy, and badges stay in local storage so you can see which chapters still need work.',
+  homeStep3Cta: 'Open progress',
+  homeStep3More:
+    'The progress dashboard lists stars by chapter, levels cleared, best streak, and accuracy. Nothing is uploaded to an account. Reset is available if you want a clean start on this browser. Use the dashboard after a session to decide whether to replay a weak chapter or move on.',
+  homeStep4Title: 'Read the daily Elliott Wave blog',
+  homeStep4Body:
+    'Short, practical articles cover the same rules, Fibonacci maps, RSI(13), and trade plans used in the campaign.',
+  homeStep4Cta: 'Open the blog',
+  homeStep4More:
+    'Each article is published in all four languages. After reading, use the practice prompt to open the matching campaign chapter and drill the same idea on a chart. The blog is study material; the game is where the count is tested.',
+  homeProEyebrow: 'For the desk',
+  homeProTitle: 'How it helps professional traders',
+  homeProLead:
+    'Professionals already know the labels. The edge is applying them in real time, with a stop that matches the count, before capital is at risk.',
+  homePro1Title: 'Wave-count discipline under live conditions',
+  homePro1Body:
+    'Timed chart work forces a count before the next candle prints. That habit transfers to a live session, where hesitation and last-second relabeling are expensive.',
+  homePro2Title: 'Clean invalidation and high-R:R inflection points',
+  homePro2Body:
+    'Every DNA setup names the line that kills the idea and the Fibonacci zone that offers the entry. Practice makes those levels faster to spot.',
+  homePro3Title: 'Impulsive versus corrective before risking capital',
+  homePro3Body:
+    'Motive travel and overlapping chop demand different tactics. The lab trains that first read so you do not treat a correction as a new impulse.',
+  homePro4Title: 'Less hindsight and confirmation bias',
+  homePro4Body:
+    'The game scores the count you submitted, not the story you tell after the chart is finished. Wrong answers show the rule that failed.',
+  homePro5Title: 'Pattern-recognition muscle memory',
+  homePro5Body:
+    'Structured repetition across seven chapters and endless drills builds the speed to recognize a zig-zag, a flat, or a diagonal without reconstructing the textbook.',
+  homeProUse: 'Professional use cases',
+  homeProUse1Title: 'Pre-session warm-up',
+  homeProUse1Body:
+    'Run a handful of endless drills before the open. The goal is a clean first read of motive versus corrective, not a high score.',
+  homeProUse2Title: 'Rule audit after a losing count',
+  homeProUse2Body:
+    'If a live count failed, replay the matching chapter: Wave 4 overlap, truncated fifth, or a flat that never retraced 90%. The lab names the broken rule instead of a vague “the market was messy.”',
+  homeProUse3Title: 'Desk training for newer traders',
+  homeProUse3Body:
+    'A senior trader can assign chapters and the blog, then review progress stars. Everyone studies the same DNA rules in the language they prefer.',
+  homeFaqEyebrow: 'Questions',
+  homeFaqTitle: 'FAQ',
+  homeFaqLead: 'Short answers first. Open a question if you want the longer version.',
+  homeFaq1Q: 'Is Elliott Wave DNA Lab investment advice?',
+  homeFaq1A:
+    'No. The lab is educational practice only. Markets involve risk of loss. Use the drills to train pattern recognition and rule discipline, then apply your own risk process if you trade.',
+  homeFaq2Q: 'Do I need an account to save progress?',
+  homeFaq2A:
+    'No. XP, stars, streaks, accuracy, badges, and language stay in this browser’s local storage. Clearing site data resets progress on that device.',
+  homeFaq3Q: 'Which languages does the lab support?',
+  homeFaq3A:
+    'English, Spanish, French, and Portuguese. Use the country flags in the header: United States, Spain, France, and Brazil. The campaign, blog, contact page, and this homepage all follow the selected language.',
+  homeFaq4Q: 'How does the blog fit with the game?',
+  homeFaq4A:
+    'The daily blog explains the same DNA rules in short articles. Each post can send you back to the matching campaign chapter so you practice the idea on a chart instead of only reading it.',
+  homeFaq5Q: 'Who created Elliott Wave DNA Lab?',
+  homeFaq5A:
+    'Wilson Vivas. The curriculum is grounded in the Elliott Wave DNA manual. Contact messages from the site go to Wilson.',
+  homeFaq6Q: 'Can experienced traders still benefit?',
+  homeFaq6A:
+    'Yes. The campaign is structured enough for a first serious study of the rules, and the endless drills plus trade simulator are built for repetition. Professionals use the lab to keep invalidation, Fibonacci maps, and impulsive-versus-corrective reads sharp.',
+  homeExpand: 'Read more',
+  homeCollapse: 'Show less',
 } as const
 
 export type MessageKey = keyof typeof en

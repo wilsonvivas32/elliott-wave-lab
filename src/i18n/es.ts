@@ -333,4 +333,109 @@ export const es: Messages = {
   contactDirectLead: 'Escribe directamente a Wilson Vivas. Esta dirección es la misma bandeja que recibe el formulario.',
   contactHoney: 'Deja este campo vacío',
   footerOwner: 'Laboratorio Elliott Wave DNA · Wilson Vivas',
+  homeHeroLead:
+    'Un laboratorio interactivo de entrenamiento en Elliott Wave, basado en reglas, y un blog de trading multilingüe. Entrena el reconocimiento real de patrones en ondas motrices, estructuras correctivas, relaciones de Fibonacci y reglas de invalidación, y entra al juego.',
+  homeAboutEyebrow: 'La plataforma',
+  homeAboutTitle: 'De qué trata Elliott Wave Lab',
+  homeAboutLead:
+    'El Laboratorio Elliott Wave DNA es un espacio de práctica interactivo para traders que quieren contar ondas igual que las van a operar: con reglas, estructura y una invalidación clara.',
+  homeAboutP1:
+    'La campaña, la práctica infinita y el blog diario comparten el mismo temario. Estudias las fases motriz y correctiva, etiquetas gráficos de trading, detectas conteos que rompen una regla cardinal y marcas Fibonacci y confirmación RSI antes de una entrada simulada.',
+  homeAboutP2:
+    'Todo está disponible en inglés, español, francés y portugués. El progreso se queda en este dispositivo, así que puedes practicar sin crear una cuenta.',
+  homePillarMotiveTitle: 'Ondas motrices',
+  homePillarMotiveBody:
+    'Impulsos, extensiones, diagonales iniciales y diagonales finales: las estructuras de cinco ondas que viajan con la tendencia mayor.',
+  homePillarCorrectiveTitle: 'Estructuras correctivas',
+  homePillarCorrectiveBody:
+    'Zig-zags, planas, triángulos y combinaciones complejas. Aprende a distinguir un retroceso de una tendencia nueva antes de ir contra el movimiento.',
+  homePillarFibTitle: 'Relaciones de Fibonacci',
+  homePillarFibBody:
+    'Mapas ADN de retroceso y expansión para las ondas 2, 3, 4, 5 y C, más la divergencia del RSI(13) como confirmación.',
+  homePillarInvalidTitle: 'Reglas de invalidación',
+  homePillarInvalidBody:
+    'Líneas cardinales que anulan un conteo: la Onda 2 más allá del origen, la Onda 3 como la más corta, el solape de la Onda 4 y reglas correctivas incumplidas.',
+  homeAboutMore: 'Mirada más profunda al temario',
+  homeAboutMoreBody:
+    'Siete capítulos siguen Elliott Wave DNA de Wilson Vivas: fases de mercado, impulsos, diagonales, zig-zags y planas, triángulos y correcciones complejas, Fibonacci y RSI, y después la ejecución Conservadora frente a la Agresiva. Cada capítulo abre con una ficha de lección y un gráfico etiquetado, y luego desbloquea niveles jugables. La hoja de reglas deja las mismas normas a un clic mientras trabajas.',
+  homeHowEyebrow: 'Un camino simple',
+  homeHowTitle: 'Cómo usarlo',
+  homeHowLead:
+    'Empieza por el juego. Los cuatro pasos siguientes son el ciclo que construye un conteo fiable: lección, práctica, revisión y una lectura diaria breve.',
+  homeStep1Title: 'Abre una lección interactiva',
+  homeStep1Body:
+    'Entra a la campaña, elige el siguiente capítulo desbloqueado y lee la ficha de lección antes de tocar el gráfico.',
+  homeStep1Cta: 'Entrar a la campaña',
+  homeStep1More:
+    'Cada lección explica las reglas ADN en lenguaje claro y muestra un ejemplo etiquetado. El capítulo 1 empieza por fase motriz frente a correctiva. Los capítulos siguientes añaden las tres reglas del impulso, el solape de las diagonales, el interior de las correcciones, los objetivos de Fibonacci y la colocación del trade. Termina el capítulo anterior para desbloquear el siguiente.',
+  homeStep2Title: 'Practica con ejercicios de conteo',
+  homeStep2Body:
+    'Juega los niveles del capítulo o entra a la práctica infinita: Etiquetador de ondas, Cazador de patrones, Laboratorio Fibonacci y RSI, y Simulador de operaciones.',
+  homeStep2Cta: 'Ir a la práctica',
+  homeStep2More:
+    'En el etiquetador pulsas máximos y mínimos de giro en orden. El cazador de patrones pide nombrar la estructura o pulsar la onda que rompe una regla. Los laboratorios de Fibonacci y RSI comprueban los mapas ADN. El simulador pide elegir Conservador o Agresivo, colocar entrada, stop y objetivo, y avanzar las velas siguientes. La práctica infinita toma un gráfico al azar de cualquier capítulo y sube el multiplicador de XP cuando crece la racha.',
+  homeStep3Title: 'Sigue el progreso en este dispositivo',
+  homeStep3Body:
+    'XP, estrellas de dominio, rachas, precisión e insignias se guardan en el almacenamiento local para ver qué capítulos aún necesitan trabajo.',
+  homeStep3Cta: 'Abrir progreso',
+  homeStep3More:
+    'El panel de progreso lista estrellas por capítulo, niveles superados, mejor racha y precisión. Nada se sube a una cuenta. Puedes reiniciar si quieres empezar de cero en este navegador. Usa el panel después de una sesión para decidir si repetir un capítulo flojo o avanzar.',
+  homeStep4Title: 'Lee el blog diario de Elliott Wave',
+  homeStep4Body:
+    'Artículos breves y prácticos cubren las mismas reglas, mapas de Fibonacci, RSI(13) y planes de trading de la campaña.',
+  homeStep4Cta: 'Abrir el blog',
+  homeStep4More:
+    'Cada artículo se publica en los cuatro idiomas. Después de leer, usa el aviso de práctica para abrir el capítulo correspondiente y entrenar la misma idea en un gráfico. El blog es material de estudio; el juego es donde se pone a prueba el conteo.',
+  homeProEyebrow: 'Para la mesa',
+  homeProTitle: 'Cómo ayuda a traders profesionales',
+  homeProLead:
+    'Los profesionales ya conocen las etiquetas. La ventaja está en aplicarlas en tiempo real, con un stop que coincida con el conteo, antes de arriesgar capital.',
+  homePro1Title: 'Disciplina de conteo en condiciones reales',
+  homePro1Body:
+    'El trabajo con gráfico obliga a contar antes de que imprima la siguiente vela. Ese hábito se traslada a una sesión en vivo, donde dudar y reetiquetar a última hora sale caro.',
+  homePro2Title: 'Invalidación limpia y puntos de inflexión con alto R:R',
+  homePro2Body:
+    'Cada setup ADN nombra la línea que mata la idea y la zona de Fibonacci que ofrece la entrada. La práctica hace que esos niveles se vean más rápido.',
+  homePro3Title: 'Impulsivo frente a correctivo antes de arriesgar capital',
+  homePro3Body:
+    'El viaje motriz y el solape lateral piden tácticas distintas. El laboratorio entrena esa primera lectura para no tratar una corrección como un impulso nuevo.',
+  homePro4Title: 'Menos sesgo de retrospectiva y de confirmación',
+  homePro4Body:
+    'El juego puntúa el conteo que enviaste, no la historia que cuentas cuando el gráfico ya terminó. Las respuestas incorrectas muestran la regla que falló.',
+  homePro5Title: 'Memoria muscular de reconocimiento de patrones',
+  homePro5Body:
+    'La repetición estructurada en siete capítulos y la práctica infinita construyen la velocidad para reconocer un zig-zag, una plana o una diagonal sin reconstruir el manual.',
+  homeProUse: 'Casos de uso profesionales',
+  homeProUse1Title: 'Calentamiento antes de la sesión',
+  homeProUse1Body:
+    'Haz unas cuantas prácticas infinitas antes de la apertura. El objetivo es una primera lectura limpia de motriz frente a correctiva, no una puntuación alta.',
+  homeProUse2Title: 'Auditoría de reglas tras un conteo perdedor',
+  homeProUse2Body:
+    'Si un conteo en vivo falló, repite el capítulo correspondiente: solape de la Onda 4, quinta truncada o una plana que nunca retrocedió el 90 %. El laboratorio nombra la regla rota en lugar de un vago “el mercado estaba sucio”.',
+  homeProUse3Title: 'Formación de mesa para traders más nuevos',
+  homeProUse3Body:
+    'Un trader senior puede asignar capítulos y el blog, y luego revisar las estrellas de progreso. Todos estudian las mismas reglas ADN en el idioma que prefieren.',
+  homeFaqEyebrow: 'Preguntas',
+  homeFaqTitle: 'Preguntas frecuentes',
+  homeFaqLead: 'Primero la respuesta breve. Abre una pregunta si quieres la versión larga.',
+  homeFaq1Q: '¿El Laboratorio Elliott Wave DNA es asesoramiento de inversión?',
+  homeFaq1A:
+    'No. El laboratorio es solo práctica educativa. Operar conlleva riesgo de pérdida. Usa los ejercicios para entrenar el reconocimiento de patrones y la disciplina de reglas, y aplica tu propio proceso de riesgo si operas.',
+  homeFaq2Q: '¿Necesito una cuenta para guardar el progreso?',
+  homeFaq2A:
+    'No. XP, estrellas, rachas, precisión, insignias e idioma se quedan en el almacenamiento local de este navegador. Borrar los datos del sitio reinicia el progreso en ese dispositivo.',
+  homeFaq3Q: '¿Qué idiomas admite el laboratorio?',
+  homeFaq3A:
+    'Inglés, español, francés y portugués. Usa las banderas del encabezado: Estados Unidos, España, Francia y Brasil. La campaña, el blog, la página de contacto y esta portada siguen el idioma elegido.',
+  homeFaq4Q: '¿Cómo encaja el blog con el juego?',
+  homeFaq4A:
+    'El blog diario explica las mismas reglas ADN en artículos breves. Cada entrada puede devolverte al capítulo correspondiente para practicar la idea en un gráfico, no solo leerla.',
+  homeFaq5Q: '¿Quién creó el Laboratorio Elliott Wave DNA?',
+  homeFaq5A:
+    'Wilson Vivas. El temario se basa en el manual Elliott Wave DNA. Los mensajes de contacto del sitio llegan a Wilson.',
+  homeFaq6Q: '¿Los traders con experiencia también se benefician?',
+  homeFaq6A:
+    'Sí. La campaña es lo bastante estructurada para un primer estudio serio de las reglas, y la práctica infinita más el simulador están pensados para la repetición. Los profesionales usan el laboratorio para mantener afiladas la invalidación, los mapas de Fibonacci y la lectura impulsivo frente a correctivo.',
+  homeExpand: 'Leer más',
+  homeCollapse: 'Mostrar menos',
 }

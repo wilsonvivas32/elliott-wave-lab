@@ -333,4 +333,109 @@ export const fr: Messages = {
   contactDirectLead: 'Écrivez directement à Wilson Vivas. Cette adresse est la même boîte qui reçoit le formulaire.',
   contactHoney: 'Laissez ce champ vide',
   footerOwner: 'Labo Elliott Wave DNA · Wilson Vivas',
+  homeHeroLead:
+    'Un labo d’entraînement Elliott Wave interactif, fondé sur des règles, et un blog de trading multilingue. Entraînez la reconnaissance réelle des figures : vagues motrices, structures correctives, rapports de Fibonacci et règles d’invalidation — puis lancez le jeu.',
+  homeAboutEyebrow: 'La plateforme',
+  homeAboutTitle: 'À quoi sert Elliott Wave Lab',
+  homeAboutLead:
+    'Le Labo Elliott Wave DNA est un terrain d’entraînement interactif pour les traders qui veulent compter les vagues comme ils les traderont : avec des règles, une structure et une invalidation claire.',
+  homeAboutP1:
+    'La campagne, l’entraînement infini et le blog quotidien partagent le même programme. Vous étudiez les phases motrice et corrective, étiquetez des graphiques de trading, repérez les décomptes qui cassent une règle cardinale, et placez Fibonacci et la confirmation RSI avant une entrée simulée.',
+  homeAboutP2:
+    'Tout est disponible en anglais, espagnol, français et portugais. La progression reste sur cet appareil, vous pouvez donc vous entraîner sans créer de compte.',
+  homePillarMotiveTitle: 'Vagues motrices',
+  homePillarMotiveBody:
+    'Impulsions, extensions, diagonales de départ et diagonales terminales — les structures en cinq vagues qui avancent avec la tendance supérieure.',
+  homePillarCorrectiveTitle: 'Structures correctives',
+  homePillarCorrectiveBody:
+    'Zigzags, plats, triangles et combinaisons complexes. Apprenez à distinguer un repli d’une nouvelle tendance avant de prendre le contre-pied du mouvement.',
+  homePillarFibTitle: 'Rapports de Fibonacci',
+  homePillarFibBody:
+    'Cartes DNA de retracement et d’expansion pour les vagues 2, 3, 4, 5 et C, plus la divergence RSI(13) comme confirmation.',
+  homePillarInvalidTitle: 'Règles d’invalidation',
+  homePillarInvalidBody:
+    'Lignes cardinales qui tuent un décompte : vague 2 au-delà de l’origine, vague 3 la plus courte, chevauchement de la vague 4, et règles correctives non respectées.',
+  homeAboutMore: 'Regard plus profond sur le programme',
+  homeAboutMoreBody:
+    'Sept chapitres suivent Elliott Wave DNA de Wilson Vivas : phases de marché, impulsions, diagonales, zigzags et plats, triangles et corrections complexes, Fibonacci et RSI, puis l’exécution Conservatrice versus Agressive. Chaque chapitre s’ouvre sur une fiche de leçon et un graphique étiqueté, puis débloque des niveaux jouables. L’aide-mémoire garde les mêmes règles à un clic pendant que vous travaillez.',
+  homeHowEyebrow: 'Un parcours simple',
+  homeHowTitle: 'Comment l’utiliser',
+  homeHowLead:
+    'Commencez par le jeu. Les quatre étapes ci-dessous forment la boucle qui construit un décompte fiable : leçon, exercice, revue, et une courte lecture quotidienne.',
+  homeStep1Title: 'Ouvrez une leçon interactive',
+  homeStep1Body:
+    'Entrez dans la campagne, choisissez le prochain chapitre débloqué, et lisez la fiche de leçon avant de toucher le graphique.',
+  homeStep1Cta: 'Entrer dans la campagne',
+  homeStep1More:
+    'Chaque leçon énonce les règles DNA en langage clair et montre un exemple étiqueté. Le chapitre 1 commence par phase motrice versus corrective. Les chapitres suivants ajoutent les trois règles d’impulsion, le chevauchement des diagonales, l’intérieur des corrections, les objectifs de Fibonacci et le placement du trade. Terminez le chapitre précédent pour débloquer le suivant.',
+  homeStep2Title: 'Entraînez-vous aux exercices de décompte',
+  homeStep2Body:
+    'Jouez les niveaux du chapitre ou lancez l’entraînement infini : Étiqueteur de vagues, Chasseur de figures, Labo Fibonacci et RSI, et Simulateur de trade.',
+  homeStep2Cta: 'Aller à l’entraînement',
+  homeStep2More:
+    'L’étiqueteur demande de cliquer les plus hauts et plus bas de swing dans l’ordre. Le chasseur de figures demande de nommer la structure ou de cliquer la vague qui casse une règle. Les labos Fibonacci et RSI testent les cartes DNA. Le simulateur demande de choisir Conservateur ou Agressif, de placer entrée, stop et objectif, puis d’avancer les bougies suivantes. L’entraînement infini tire un graphique au hasard dans tous les chapitres et augmente le multiplicateur d’XP quand la série grandit.',
+  homeStep3Title: 'Suivez la progression sur cet appareil',
+  homeStep3Body:
+    'XP, étoiles de maîtrise, séries, précision et badges restent dans le stockage local pour voir quels chapitres demandent encore du travail.',
+  homeStep3Cta: 'Ouvrir la progression',
+  homeStep3More:
+    'Le tableau de progression liste les étoiles par chapitre, les niveaux réussis, la meilleure série et la précision. Rien n’est envoyé vers un compte. Une remise à zéro est disponible si vous voulez un départ propre dans ce navigateur. Utilisez le tableau après une session pour décider de rejouer un chapitre faible ou d’avancer.',
+  homeStep4Title: 'Lisez le blog Elliott Wave quotidien',
+  homeStep4Body:
+    'Des articles courts et pratiques couvrent les mêmes règles, cartes de Fibonacci, RSI(13) et plans de trade que la campagne.',
+  homeStep4Cta: 'Ouvrir le blog',
+  homeStep4More:
+    'Chaque article est publié dans les quatre langues. Après lecture, utilisez l’invite de pratique pour ouvrir le chapitre correspondant et travailler la même idée sur un graphique. Le blog est le support d’étude ; le jeu est l’endroit où le décompte est testé.',
+  homeProEyebrow: 'Pour le desk',
+  homeProTitle: 'Comment cela aide les traders professionnels',
+  homeProLead:
+    'Les professionnels connaissent déjà les étiquettes. L’avantage est de les appliquer en temps réel, avec un stop aligné sur le décompte, avant de risquer du capital.',
+  homePro1Title: 'Discipline de décompte en conditions réelles',
+  homePro1Body:
+    'Le travail sur graphique oblige à compter avant que la bougie suivante s’imprime. Cette habitude se transfère en séance live, où l’hésitation et le réétiquetage de dernière seconde coûtent cher.',
+  homePro2Title: 'Invalidation nette et points d’inflexion à fort R:R',
+  homePro2Body:
+    'Chaque setup DNA nomme la ligne qui tue l’idée et la zone de Fibonacci qui offre l’entrée. La pratique rend ces niveaux plus rapides à voir.',
+  homePro3Title: 'Impulsif versus correctif avant de risquer du capital',
+  homePro3Body:
+    'Le déplacement moteur et le range qui se chevauche demandent des tactiques différentes. Le labo entraîne cette première lecture pour ne pas traiter une correction comme une nouvelle impulsion.',
+  homePro4Title: 'Moins de biais rétrospectif et de confirmation',
+  homePro4Body:
+    'Le jeu note le décompte que vous avez soumis, pas l’histoire racontée une fois le graphique terminé. Les mauvaises réponses montrent la règle qui a échoué.',
+  homePro5Title: 'Mémoire musculaire de reconnaissance des figures',
+  homePro5Body:
+    'La répétition structurée sur sept chapitres et l’entraînement infini construisent la vitesse pour reconnaître un zigzag, un plat ou une diagonale sans reconstruire le manuel.',
+  homeProUse: 'Cas d’usage professionnels',
+  homeProUse1Title: 'Échauffement avant la séance',
+  homeProUse1Body:
+    'Faites quelques exercices infinis avant l’ouverture. L’objectif est une première lecture nette motrice versus corrective, pas un score élevé.',
+  homeProUse2Title: 'Audit des règles après un décompte perdant',
+  homeProUse2Body:
+    'Si un décompte live a échoué, rejouez le chapitre correspondant : chevauchement de la vague 4, cinquième tronquée, ou un plat qui n’a jamais retracé 90 %. Le labo nomme la règle cassée au lieu d’un vague « le marché était sale ».',
+  homeProUse3Title: 'Formation de desk pour les traders plus récents',
+  homeProUse3Body:
+    'Un trader senior peut assigner des chapitres et le blog, puis revoir les étoiles de progression. Tout le monde étudie les mêmes règles DNA dans la langue qu’il préfère.',
+  homeFaqEyebrow: 'Questions',
+  homeFaqTitle: 'FAQ',
+  homeFaqLead: 'D’abord la réponse courte. Ouvrez une question si vous voulez la version longue.',
+  homeFaq1Q: 'Le Labo Elliott Wave DNA est-il un conseil en investissement ?',
+  homeFaq1A:
+    'Non. Le labo est une pratique éducative uniquement. Trader comporte un risque de perte. Utilisez les exercices pour entraîner la reconnaissance des figures et la discipline des règles, puis appliquez votre propre processus de risque si vous tradez.',
+  homeFaq2Q: 'Faut-il un compte pour enregistrer la progression ?',
+  homeFaq2A:
+    'Non. XP, étoiles, séries, précision, badges et langue restent dans le stockage local de ce navigateur. Effacer les données du site réinitialise la progression sur cet appareil.',
+  homeFaq3Q: 'Quelles langues le labo prend-il en charge ?',
+  homeFaq3A:
+    'Anglais, espagnol, français et portugais. Utilisez les drapeaux de l’en-tête : États-Unis, Espagne, France et Brésil. La campagne, le blog, la page contact et cette page d’accueil suivent la langue choisie.',
+  homeFaq4Q: 'Comment le blog s’articule-t-il avec le jeu ?',
+  homeFaq4A:
+    'Le blog quotidien explique les mêmes règles DNA dans des articles courts. Chaque billet peut vous renvoyer au chapitre correspondant pour pratiquer l’idée sur un graphique, au lieu de seulement la lire.',
+  homeFaq5Q: 'Qui a créé le Labo Elliott Wave DNA ?',
+  homeFaq5A:
+    'Wilson Vivas. Le programme s’appuie sur le manuel Elliott Wave DNA. Les messages de contact du site arrivent chez Wilson.',
+  homeFaq6Q: 'Les traders expérimentés peuvent-ils encore en bénéficier ?',
+  homeFaq6A:
+    'Oui. La campagne est assez structurée pour une première étude sérieuse des règles, et l’entraînement infini plus le simulateur sont faits pour la répétition. Les professionnels utilisent le labo pour garder affûtés l’invalidation, les cartes de Fibonacci et la lecture impulsif versus correctif.',
+  homeExpand: 'Lire la suite',
+  homeCollapse: 'Réduire',
 }
