@@ -120,7 +120,7 @@ export const fr: Messages = {
   pass: 'Réussi',
   failStars: 'Relisez la leçon et réessayez pour les étoiles.',
   chapterLocked: 'Terminez le chapitre précédent pour débloquer celui-ci.',
-  homeCta: 'Entrer dans la campagne',
+  homeCta: 'Entrer dans le Laboratoire',
   homeDrill: 'Aller à l’entraînement',
   sourceNote: 'Programme fondé sur Elliott Wave DNA de Wilson Vivas.',
   wave: 'Vague',
@@ -365,7 +365,7 @@ export const fr: Messages = {
   homeStep1Title: 'Ouvrez une leçon interactive',
   homeStep1Body:
     'Entrez dans la campagne, choisissez le prochain chapitre débloqué, et lisez la fiche de leçon avant de toucher le graphique.',
-  homeStep1Cta: 'Entrer dans la campagne',
+  homeStep1Cta: 'Entrer dans le Laboratoire',
   homeStep1More:
     'Chaque leçon énonce les règles DNA en langage clair et montre un exemple étiqueté. Le chapitre 1 commence par phase motrice versus corrective. Les chapitres suivants ajoutent les trois règles d’impulsion, le chevauchement des diagonales, l’intérieur des corrections, les objectifs de Fibonacci et le placement du trade. Terminez le chapitre précédent pour débloquer le suivant.',
   homeStep2Title: 'Entraînez-vous aux exercices de décompte',

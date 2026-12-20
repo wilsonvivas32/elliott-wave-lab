@@ -120,7 +120,7 @@ export const pt: Messages = {
   pass: 'Aprovado',
   failStars: 'Reveja a lição e tente de novo para ganhar estrelas.',
   chapterLocked: 'Conclua o capítulo anterior para desbloquear este.',
-  homeCta: 'Entrar na campanha',
+  homeCta: 'Entrar no Laboratório',
   homeDrill: 'Ir para a prática',
   sourceNote: 'Currículo baseado em Elliott Wave DNA de Wilson Vivas.',
   wave: 'Onda',
@@ -365,7 +365,7 @@ export const pt: Messages = {
   homeStep1Title: 'Abra uma lição interativa',
   homeStep1Body:
     'Entre na campanha, escolha o próximo capítulo liberado e leia o cartão da lição antes de tocar no gráfico.',
-  homeStep1Cta: 'Entrar na campanha',
+  homeStep1Cta: 'Entrar no Laboratório',
   homeStep1More:
     'Cada lição explica as regras DNA em linguagem clara e mostra um exemplo rotulado. O capítulo 1 começa com fase motriz versus corretiva. Os capítulos seguintes acrescentam as três regras do impulso, a sobreposição das diagonais, o interior das correções, os alvos de Fibonacci e a colocação do trade. Conclua o capítulo anterior para liberar o próximo.',
   homeStep2Title: 'Pratique com exercícios de contagem',
