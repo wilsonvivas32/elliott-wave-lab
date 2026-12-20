@@ -7,6 +7,7 @@ import { ContactPage } from './contact/ContactPage'
 import { CONTACT_MAILTO } from './contact/submit'
 import { CheatSheet } from './components/CheatSheet'
 import { Chart } from './components/Chart'
+import { HomePage } from './components/HomePage'
 import { LanguageSwitcher } from './components/LanguageSwitcher'
 import { chapters, chapterById, chapterMaxStars, chapterStars, allLevels, levelById } from './data/curriculum'
 import { charts } from './data/scenarios'
@@ -229,26 +230,13 @@ export default function App() {
 
       <main>
         {view === 'home' && (
-          <section className="hero card">
-            <p className="eyebrow">{tx('sourceNote')}</p>
-            <h1>{tx('appName')}</h1>
-            <p>{tx('campaignLead')}</p>
-            <div className="row">
-              <button type="button" className="primary" onClick={() => goApp('campaign')} data-testid="enter-campaign">
-                {tx('homeCta')}
-              </button>
-              <button type="button" className="ghost" onClick={startDrill}>
-                {tx('homeDrill')}
-              </button>
-              <button type="button" className="ghost" onClick={goBlog} data-testid="home-blog">
-                {tx('navBlog')}
-              </button>
-              <button type="button" className="ghost" onClick={goContact} data-testid="home-contact">
-                {tx('navContact')}
-              </button>
-            </div>
-            <p className="disclaimer">{tx('disclaimer')}</p>
-          </section>
+          <HomePage
+            onCampaign={() => goApp('campaign')}
+            onDrill={startDrill}
+            onProgress={() => goApp('dash')}
+            onBlog={goBlog}
+            onContact={goContact}
+          />
         )}
 
         {view === 'campaign' && (
