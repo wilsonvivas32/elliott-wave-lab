@@ -1,8 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useI18n } from '../i18n/I18nContext'
 import type { MessageKey } from '../i18n'
-import { hrefFor } from '../lib/router'
-import { allCategories, listPosts, localizeSummary } from './posts'
+import { currentSearch, hrefFor, navigateTo } from '../lib/router'
+import { KeywordHeatmap } from './KeywordHeatmap'
+import { buildKeywordHeatmap, normalizeKeyword, rankPostsByKeyword } from './keywords'
+import { allCategories, listLocalizedPosts } from './posts'
 import type { BlogCategory } from './types'
 import './blog.css'
 
@@ -22,18 +24,62 @@ function categoryKey(category: string): MessageKey {
   return 'blogCatRules'
 }
 
+function readKeywordParam() {
+  return currentSearch().get('keyword')?.trim() ?? ''
+}
+
+function postHref(slug: string, keyword: string) {
+  return keyword ? `/blog/${slug}?keyword=${encodeURIComponent(keyword)}` : `/blog/${slug}`
+}
+
+function writeKeywordParam(keyword: string) {
+  const params = currentSearch()
+  if (keyword) params.set('keyword', keyword)
+  else params.delete('keyword')
+  const query = params.toString()
+  navigateTo(query ? `/blog?${query}` : '/blog')
+}
+
 export function BlogIndex({ onOpenPost }: Props) {
   const { lang, tx } = useI18n()
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<'all' | BlogCategory>('all')
-  const posts = useMemo(() => listPosts().map((post) => localizeSummary(post, lang)), [lang])
+  const [keyword, setKeyword] = useState(readKeywordParam)
+  const posts = useMemo(() => listLocalizedPosts(lang), [lang])
+  const heatmap = useMemo(() => buildKeywordHeatmap(lang), [lang])
   const categories = allCategories()
 
-  const filtered = posts.filter((post) => {
-    if (category !== 'all' && post.category !== category) return false
-    const haystack = `${post.title} ${post.excerpt} ${post.tags.join(' ')}`.toLowerCase()
-    return haystack.includes(query.trim().toLowerCase())
-  })
+  useEffect(() => {
+    const sync = () => setKeyword(readKeywordParam())
+    window.addEventListener('popstate', sync)
+    return () => window.removeEventListener('popstate', sync)
+  }, [])
+
+  const applyKeyword = (next: string) => {
+    const value = next.trim()
+    setKeyword(value)
+    writeKeywordParam(value)
+    if (value && window.matchMedia('(max-width: 860px)').matches) {
+      window.requestAnimationFrame(() => {
+        document.getElementById('blog-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      })
+    }
+  }
+
+  const filtered = useMemo(() => {
+    const scoped = posts.filter((post) => {
+      if (category !== 'all' && post.category !== category) return false
+      const haystack = `${post.title} ${post.excerpt} ${post.tags.join(' ')}`.toLowerCase()
+      return haystack.includes(query.trim().toLowerCase())
+    })
+    if (!keyword) return scoped.map((post) => ({ ...post, relevance: 0 }))
+    const ranked = rankPostsByKeyword(scoped, keyword)
+    const active = heatmap.find(
+      (term) => term.label === keyword || term.id === normalizeKeyword(keyword),
+    )
+    if (!active) return ranked
+    return rankPostsByKeyword(scoped, active.label)
+  }, [posts, category, query, keyword, heatmap])
 
   return (
     <section className="blog-index">
@@ -76,56 +122,66 @@ export function BlogIndex({ onOpenPost }: Props) {
         </div>
       </header>
 
-      {filtered.length === 0 ? (
-        <p className="muted" data-testid="blog-empty">
-          {tx('blogEmpty')}
-        </p>
-      ) : (
-        <div className="blog-grid" data-testid="blog-grid">
-          {filtered.map((post) => (
-            <article key={post.slug} className="card blog-card">
-              <div className="blog-card-meta">
-                <span className="blog-pill">{tx(categoryKey(post.category))}</span>
-                <time dateTime={post.date}>{formatDate(post.date, lang)}</time>
-                <span>
-                  {post.readingMinutes} {tx('blogMinRead')}
-                </span>
-              </div>
-              <h2>
+      <div className="blog-layout">
+        <KeywordHeatmap
+          terms={heatmap}
+          activeKeyword={keyword}
+          matchCount={filtered.length}
+          onSelect={applyKeyword}
+          onClear={() => applyKeyword('')}
+        />
+
+        {filtered.length === 0 ? (
+          <p className="muted" id="blog-results" data-testid="blog-empty">
+            {tx('blogEmpty')}
+          </p>
+        ) : (
+          <div className="blog-grid" id="blog-results" data-testid="blog-grid">
+            {filtered.map((post) => (
+              <article key={post.slug} className="card blog-card">
+                <div className="blog-card-meta">
+                  <span className="blog-pill">{tx(categoryKey(post.category))}</span>
+                  <time dateTime={post.date}>{formatDate(post.date, lang)}</time>
+                  <span>
+                    {post.readingMinutes} {tx('blogMinRead')}
+                  </span>
+                </div>
+                <h2>
+                  <a
+                    href={hrefFor(postHref(post.slug, keyword))}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      onOpenPost(post.slug)
+                    }}
+                  >
+                    {post.title}
+                  </a>
+                </h2>
+                <p>{post.excerpt}</p>
+                <div className="blog-tags">
+                  {post.tags.map((tag) => (
+                    <span key={tag} className="blog-tag">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                {post.fallback && <p className="muted blog-fallback">{tx('blogFallback')}</p>}
                 <a
-                  href={hrefFor(`/blog/${post.slug}`)}
+                  className="primary blog-read"
+                  href={hrefFor(postHref(post.slug, keyword))}
                   onClick={(event) => {
                     event.preventDefault()
                     onOpenPost(post.slug)
                   }}
+                  data-testid={`blog-open-${post.slug}`}
                 >
-                  {post.title}
+                  {tx('blogReadMore')}
                 </a>
-              </h2>
-              <p>{post.excerpt}</p>
-              <div className="blog-tags">
-                {post.tags.map((tag) => (
-                  <span key={tag} className="blog-tag">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              {post.fallback && <p className="muted blog-fallback">{tx('blogFallback')}</p>}
-              <a
-                className="primary blog-read"
-                href={hrefFor(`/blog/${post.slug}`)}
-                onClick={(event) => {
-                  event.preventDefault()
-                  onOpenPost(post.slug)
-                }}
-                data-testid={`blog-open-${post.slug}`}
-              >
-                {tx('blogReadMore')}
-              </a>
-            </article>
-          ))}
-        </div>
-      )}
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
     </section>
   )
 }

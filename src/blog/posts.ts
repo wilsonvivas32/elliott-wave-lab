@@ -76,6 +76,12 @@ export function getPost(slug: string, lang: Lang): LocalizedPost | null {
   }
 }
 
+export function listLocalizedPosts(lang: Lang): LocalizedPost[] {
+  return catalog
+    .map((post) => getPost(post.slug, lang))
+    .filter((post): post is LocalizedPost => Boolean(post))
+}
+
 export function localizeSummary(post: BlogPostSummary, lang: Lang) {
   const localized = post.locales[lang] ?? post.locales.en
   return {
