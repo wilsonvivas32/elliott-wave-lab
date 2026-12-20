@@ -1,6 +1,7 @@
 ---
 title: "Padrões corretivos explicados: Zig-Zags, Planas e Triângulos"
 excerpt: As correções viajam contra a tendência maior em três famílias. O Zig-Zag é uma queda brusca 5-3-5. A Plana é uma pausa lateral 3-3-5. O triângulo contrativo enrola-se em cinco três sobrepostos.
+seoTitle: "Zigzag plana triângulo | Correções ondas de Elliott"
 description: Aprenda a identificar Zig-Zags, Planas Regular, Expansiva e Corredora, e triângulos contrativos de Elliott, mais as armadilhas que invalidam cada contagem.
 date: 2026-12-19
 category: rules

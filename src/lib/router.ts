@@ -4,6 +4,8 @@ const GH_PAGES_PREFIX = '/elliott-wave-lab'
 
 export type AppRoute =
   | { kind: 'app' }
+  | { kind: 'campaign' }
+  | { kind: 'drill' }
   | { kind: 'blog' }
   | { kind: 'post'; slug: string }
   | { kind: 'contact' }
@@ -48,6 +50,8 @@ export function navigateTo(path: string, replace = false) {
 export function parseAppRoute(path = currentPath()): AppRoute {
   if (path === '/contact') return { kind: 'contact' }
   if (path === '/blog') return { kind: 'blog' }
+  if (path === '/campaign') return { kind: 'campaign' }
+  if (path === '/drill') return { kind: 'drill' }
   const match = path.match(/^\/blog\/([^/]+)$/)
   if (match) return { kind: 'post', slug: decodeURIComponent(match[1]) }
   return { kind: 'app' }

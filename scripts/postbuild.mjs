@@ -4,8 +4,11 @@ import { join } from 'node:path'
 const dist = 'dist'
 const SITE_ORIGIN = 'https://www.elliot-wave-lab.com'
 const SITE_AUTHOR = 'Wilson Vivas'
+const SITE_NAME = 'Elliott Wave Lab'
+const OG_IMAGE = `${SITE_ORIGIN}/og-image.png`
+const ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1'
 const LANGS = ['en', 'es', 'fr', 'pt']
-const OG_LOCALES = { en: 'en_US', es: 'es_ES', fr: 'fr_FR', pt: 'pt_PT' }
+const OG_LOCALES = { en: 'en_US', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR' }
 const copy = JSON.parse(readFileSync(join('src', 'seo', 'copy.json'), 'utf8'))
 
 function escapeHtml(value) {
@@ -47,6 +50,20 @@ function parseFrontmatter(raw) {
   return data
 }
 
+function extractI18nString(source, key) {
+  const match = source.match(new RegExp(`${key}:\\s*(?:\\n\\s*)?'((?:\\\\'|[^'])*)'`))
+  if (!match) throw new Error(`Missing i18n key ${key}`)
+  return match[1].replaceAll("\\'", "'")
+}
+
+function loadFaq(lang) {
+  const source = readFileSync(join('src', 'i18n', `${lang}.ts`), 'utf8')
+  return [1, 2, 3, 4, 5, 6].map((index) => ({
+    q: extractI18nString(source, `homeFaq${index}Q`),
+    a: extractI18nString(source, `homeFaq${index}A`),
+  }))
+}
+
 function loadPosts() {
   const blogRoot = join('src', 'content', 'blog')
   return readdirSync(blogRoot, { withFileTypes: true })
@@ -60,8 +77,10 @@ function loadPosts() {
           const data = parseFrontmatter(raw)
           locales[lang] = {
             title: data.title || slug,
+            seoTitle: data.seoTitle || data.title || slug,
             description: data.description || data.excerpt || '',
             date: data.date || '2026-12-19',
+            tags: data.tags || '',
           }
         } catch {
           // Optional translation.
@@ -85,16 +104,53 @@ function absoluteUrl(path, lang) {
   return url.toString()
 }
 
-function pageTitle(title, lang) {
-  const siteName = copy[lang].siteName
-  return title ? `${title} · ${siteName}` : copy[lang].homeTitle
-}
-
 function publisher() {
   return {
     '@type': 'Organization',
-    name: 'Elliott Wave DNA Lab',
+    name: SITE_NAME,
     url: `${SITE_ORIGIN}/`,
+    logo: `${SITE_ORIGIN}/favicon.svg`,
+  }
+}
+
+function author() {
+  return { '@type': 'Person', name: SITE_AUTHOR }
+}
+
+function breadcrumbs(path, lang, leafName) {
+  const items = [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: copy[lang].siteName,
+      item: absoluteUrl('/'),
+    },
+  ]
+  if (path.startsWith('/blog/') && path !== '/blog') {
+    items.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: copy[lang].blogTitle,
+      item: absoluteUrl('/blog'),
+    })
+    items.push({
+      '@type': 'ListItem',
+      position: 3,
+      name: leafName,
+      item: absoluteUrl(path),
+    })
+  } else if (path !== '/') {
+    items.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: leafName,
+      item: absoluteUrl(path),
+    })
+  }
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items,
   }
 }
 
@@ -103,65 +159,119 @@ function jsonLdFor(route, lang) {
   const path = route.path
   const url = absoluteUrl(path)
   if (route.kind === 'home') {
+    const faq = loadFaq(lang)
     return [
       {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        name: localized.siteName,
+        name: SITE_NAME,
         url: `${SITE_ORIGIN}/`,
         description: localized.homeDescription,
         inLanguage: LANGS,
+        keywords: localized.homeKeywords,
+        author: author(),
         publisher: publisher(),
       },
       {
         '@context': 'https://schema.org',
-        '@type': 'EducationalApplication',
-        name: localized.siteName,
+        '@type': ['WebApplication', 'EducationalApplication'],
+        name: SITE_NAME,
         url: `${SITE_ORIGIN}/`,
         description: localized.homeDescription,
         applicationCategory: 'EducationalApplication',
         operatingSystem: 'Web',
         inLanguage: LANGS,
-        author: { '@type': 'Person', name: SITE_AUTHOR },
+        keywords: localized.homeKeywords,
+        author: author(),
         publisher: publisher(),
+        image: OG_IMAGE,
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        inLanguage: lang,
+        mainEntity: faq.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        })),
       },
     ]
   }
   if (route.kind === 'blog') {
-    return {
-      '@context': 'https://schema.org',
-      '@type': 'Blog',
-      name: localized.blogTitle,
-      url: absoluteUrl('/blog'),
-      description: localized.blogDescription,
-      inLanguage: lang,
-      publisher: publisher(),
-    }
+    return [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Blog',
+        name: localized.blogTitle,
+        url: absoluteUrl('/blog'),
+        description: localized.blogDescription,
+        inLanguage: lang,
+        keywords: localized.blogKeywords,
+        author: author(),
+        publisher: publisher(),
+        image: OG_IMAGE,
+      },
+      breadcrumbs('/blog', lang, localized.blogTitle),
+    ]
   }
   if (route.kind === 'contact') {
-    return {
+    return [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ContactPage',
+        name: localized.contactTitle,
+        url: absoluteUrl('/contact'),
+        description: localized.contactDescription,
+        inLanguage: lang,
+        keywords: localized.contactKeywords,
+        publisher: publisher(),
+      },
+      breadcrumbs('/contact', lang, localized.contactTitle),
+    ]
+  }
+  if (route.kind === 'campaign' || route.kind === 'drill') {
+    const title = route.kind === 'campaign' ? localized.campaignTitle : localized.drillTitle
+    const description = route.kind === 'campaign' ? localized.campaignDescription : localized.drillDescription
+    const keywords = route.kind === 'campaign' ? localized.campaignKeywords : localized.drillKeywords
+    return [
+      {
+        '@context': 'https://schema.org',
+        '@type': ['WebApplication', 'EducationalApplication'],
+        name: title,
+        url,
+        description,
+        applicationCategory: 'EducationalApplication',
+        operatingSystem: 'Web',
+        inLanguage: lang,
+        keywords,
+        author: author(),
+        publisher: publisher(),
+        image: OG_IMAGE,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      },
+      breadcrumbs(path, lang, title),
+    ]
+  }
+  return [
+    {
       '@context': 'https://schema.org',
-      '@type': 'ContactPage',
-      name: localized.contactTitle,
-      url: absoluteUrl('/contact'),
-      description: localized.contactDescription,
-      inLanguage: lang,
+      '@type': 'BlogPosting',
+      headline: route.headline || route.title,
+      description: route.description,
+      datePublished: route.date,
+      dateModified: route.date,
+      author: author(),
       publisher: publisher(),
-    }
-  }
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: route.headline || route.title,
-    description: route.description,
-    datePublished: route.date,
-    author: { '@type': 'Person', name: SITE_AUTHOR },
-    publisher: publisher(),
-    mainEntityOfPage: url,
-    inLanguage: lang,
-    url,
-  }
+      mainEntityOfPage: url,
+      inLanguage: lang,
+      keywords: route.keywords || localized.blogKeywords,
+      image: OG_IMAGE,
+      url,
+    },
+    breadcrumbs(path, lang, route.headline || route.title),
+  ]
 }
 
 function seoFor(route, lang = 'en') {
@@ -172,6 +282,7 @@ function seoFor(route, lang = 'en') {
       path: '/',
       title: localized.homeTitle,
       description: localized.homeDescription,
+      keywords: localized.homeKeywords,
       ogType: 'website',
     }
   }
@@ -179,8 +290,9 @@ function seoFor(route, lang = 'en') {
     return {
       lang,
       path: '/blog',
-      title: pageTitle(localized.blogTitle, lang),
+      title: localized.blogTitle,
       description: localized.blogDescription,
+      keywords: localized.blogKeywords,
       ogType: 'website',
     }
   }
@@ -188,16 +300,38 @@ function seoFor(route, lang = 'en') {
     return {
       lang,
       path: '/contact',
-      title: pageTitle(localized.contactTitle, lang),
+      title: localized.contactTitle,
       description: localized.contactDescription,
+      keywords: localized.contactKeywords,
+      ogType: 'website',
+    }
+  }
+  if (route.kind === 'campaign') {
+    return {
+      lang,
+      path: '/campaign',
+      title: localized.campaignTitle,
+      description: localized.campaignDescription,
+      keywords: localized.campaignKeywords,
+      ogType: 'website',
+    }
+  }
+  if (route.kind === 'drill') {
+    return {
+      lang,
+      path: '/drill',
+      title: localized.drillTitle,
+      description: localized.drillDescription,
+      keywords: localized.drillKeywords,
       ogType: 'website',
     }
   }
   return {
     lang,
     path: `/blog/${route.slug}`,
-    title: pageTitle(route.title, lang),
+    title: route.seoTitle || route.title,
     description: route.description,
+    keywords: route.keywords || localized.blogKeywords,
     ogType: 'article',
   }
 }
@@ -220,6 +354,7 @@ function seoTags(route, lang = 'en') {
         headline: route.title,
         description: seo.description,
         date: route.date,
+        keywords: seo.keywords,
       },
       lang,
     ),
@@ -227,6 +362,9 @@ function seoTags(route, lang = 'en') {
 
   return [
     `    <meta name="description" content="${escapeHtml(seo.description)}" />`,
+    `    <meta name="keywords" content="${escapeHtml(seo.keywords)}" />`,
+    `    <meta name="robots" content="${ROBOTS}" />`,
+    `    <meta name="author" content="${SITE_AUTHOR}" />`,
     `    <link rel="canonical" href="${escapeHtml(canonical)}" />`,
     ...alternates,
     `    <meta property="og:title" content="${escapeHtml(seo.title)}" />`,
@@ -236,9 +374,15 @@ function seoTags(route, lang = 'en') {
     `    <meta property="og:site_name" content="${escapeHtml(copy[lang].siteName)}" />`,
     `    <meta property="og:locale" content="${OG_LOCALES[lang]}" />`,
     ...localeAlternates,
-    `    <meta name="twitter:card" content="summary" />`,
+    `    <meta property="og:image" content="${OG_IMAGE}" />`,
+    `    <meta property="og:image:width" content="1200" />`,
+    `    <meta property="og:image:height" content="630" />`,
+    `    <meta property="og:image:alt" content="Elliott Wave Lab by Wilson Vivas" />`,
+    `    <meta name="twitter:card" content="summary_large_image" />`,
     `    <meta name="twitter:title" content="${escapeHtml(seo.title)}" />`,
     `    <meta name="twitter:description" content="${escapeHtml(seo.description)}" />`,
+    `    <meta name="twitter:image" content="${OG_IMAGE}" />`,
+    `    <meta name="twitter:image:alt" content="Elliott Wave Lab by Wilson Vivas" />`,
     `    <script type="application/ld+json" id="seo-jsonld">${jsonLd}</script>`,
     `    <title>${escapeHtml(seo.title)}</title>`,
   ].join('\n')
@@ -275,16 +419,28 @@ function rewriteHtml(html) {
 
 function applyRouteSeo(html, route) {
   const seo = seoFor(route, 'en')
+  const noscript = `    <noscript>
+      <h1>${escapeHtml(seo.title)}</h1>
+      <p>${escapeHtml(seo.description)}</p>
+    </noscript>`
   return html
     .replace(/<html lang="[^"]*">/, `<html lang="en">`)
-    .replace(/<meta name="description" content="[^"]*" \/>/, '')
+    .replace(/<meta name="description" content="[^"]*" \/>\s*/, '')
+    .replace(/<meta name="keywords" content="[^"]*" \/>\s*/, '')
+    .replace(/<meta name="robots" content="[^"]*" \/>\s*/, '')
+    .replace(/<meta name="author" content="[^"]*" \/>\s*/, '')
     .replace(/<link rel="canonical" href="[^"]*" \/>\s*/, '')
     .replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*" \/>\s*/g, '')
     .replace(/<meta property="og:[^"]+" content="[^"]*" \/>\s*/g, '')
     .replace(/<meta name="twitter:[^"]+" content="[^"]*" \/>\s*/g, '')
     .replace(/<script type="application\/ld\+json" id="seo-jsonld">[\s\S]*?<\/script>\s*/, '')
+    .replace(/<noscript>[\s\S]*?<\/noscript>\s*/, '')
     .replace(/<title>[\s\S]*?<\/title>/, '')
-    .replace('<meta name="viewport" content="width=device-width, initial-scale=1.0" />', `<meta name="viewport" content="width=device-width, initial-scale=1.0" />\n${seoTags(route, 'en')}`)
+    .replace(
+      '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+      `<meta name="viewport" content="width=device-width, initial-scale=1.0" />\n${seoTags(route, 'en')}`,
+    )
+    .replace('<div id="root"></div>', `<div id="root"></div>\n${noscript}`)
     .replace('<html lang="en">', `<html lang="${seo.lang}">`)
 }
 
@@ -316,6 +472,8 @@ ${alternates}
 function writeSitemap(posts, siteLastmod) {
   const urls = [
     sitemapUrl('/', siteLastmod),
+    sitemapUrl('/campaign', siteLastmod),
+    sitemapUrl('/drill', siteLastmod),
     sitemapUrl('/blog', siteLastmod),
     sitemapUrl('/contact', siteLastmod),
     ...posts.map((post) => sitemapUrl(`/blog/${post.slug}`, post.date)),
@@ -336,6 +494,17 @@ function writeRobots() {
   )
 }
 
+function postKeywords(post, lang) {
+  const localized = post.locales[lang] ?? post.locales.en
+  const tags = String(localized?.tags || '')
+    .replaceAll('[', '')
+    .replaceAll(']', '')
+    .split(',')
+    .map((tag) => tag.trim())
+    .filter(Boolean)
+  return [...tags, copy[lang].blogKeywords].filter(Boolean).join(', ')
+}
+
 const posts = loadPosts()
 const siteLastmod = posts[0]?.date || new Date().toISOString().slice(0, 10)
 const baseHtml = rewriteHtml(readFileSync(join(dist, 'index.html'), 'utf8'))
@@ -347,6 +516,12 @@ writeFileSync(join(dist, '404.html'), homeHtml)
 mkdirSync(join(dist, 'blog'), { recursive: true })
 writeFileSync(join(dist, 'blog', 'index.html'), applyRouteSeo(baseHtml, { kind: 'blog' }))
 
+mkdirSync(join(dist, 'campaign'), { recursive: true })
+writeFileSync(join(dist, 'campaign', 'index.html'), applyRouteSeo(baseHtml, { kind: 'campaign' }))
+
+mkdirSync(join(dist, 'drill'), { recursive: true })
+writeFileSync(join(dist, 'drill', 'index.html'), applyRouteSeo(baseHtml, { kind: 'drill' }))
+
 for (const post of posts) {
   const english = post.locales.en ?? Object.values(post.locales)[0]
   writeShell(
@@ -355,8 +530,10 @@ for (const post of posts) {
       kind: 'post',
       slug: post.slug,
       title: english.title,
+      seoTitle: english.seoTitle,
       description: english.description,
       date: english.date || post.date,
+      keywords: postKeywords(post, 'en'),
     }),
   )
 }
@@ -367,4 +544,4 @@ writeFileSync(join(dist, 'contact', 'index.html'), applyRouteSeo(baseHtml, { kin
 writeSitemap(posts, siteLastmod)
 writeRobots()
 
-console.log(`Wrote SPA shells, sitemap.xml, and robots.txt for /blog, ${posts.length} posts, and /contact`)
+console.log(`Wrote SPA shells, sitemap.xml, and robots.txt for /blog, ${posts.length} posts, /campaign, /drill, and /contact`)

@@ -1,7 +1,8 @@
 ---
 title: The Three Unbreakable Rules of Elliott Wave Impulse Patterns
 excerpt: Wave 2, Wave 3, and Wave 4 each have a hard boundary. If any one of them fails, the impulse count is invalid — no matter how convincing the chart looks.
-description: Learn the three cardinal Elliott Wave DNA rules for impulse patterns: Wave 2 origin, Wave 3 never shortest, and Wave 4 no overlap.
+seoTitle: "Elliott Wave Rules and Guidelines | Impulse Pattern Laws"
+description: Learn the three cardinal Elliott Wave rules for impulse patterns: Wave 2 origin, Wave 3 never shortest, and Wave 4 no overlap with Wave 1 territory.
 date: 2026-12-19
 category: rules
 tags: [impulse, cardinal-rules, wave-2, wave-3, wave-4]

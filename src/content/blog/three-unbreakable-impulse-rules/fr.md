@@ -1,7 +1,8 @@
 ---
 title: Les trois règles inviolables des impulsions d’Elliott
 excerpt: La vague 2, la vague 3 et la vague 4 ont chacune une limite dure. Si l’une d’elles cède, le décompte impulsif est invalide, aussi convaincant que paraisse le graphique.
-description: Apprenez les trois règles cardinales Elliott Wave DNA des impulsions : origine de la vague 2, vague 3 jamais la plus courte, vague 4 sans chevauchement.
+seoTitle: "Règles vagues d'Elliott | Trois lois de l'impulsion"
+description: Apprenez les trois règles cardinales des vagues d'Elliott pour les impulsions : origine de la vague 2, vague 3 jamais la plus courte, vague 4 sans overlap.
 date: 2026-12-19
 category: rules
 tags: [impulsion, règles-cardinales, vague-2, vague-3, vague-4]

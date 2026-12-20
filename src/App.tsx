@@ -36,7 +36,8 @@ function viewFromLocation(): { view: View; slug: string | null; chapterId?: stri
   const params = currentSearch()
   const chapter = params.get('chapter')
   if (chapter && chapterById(chapter)) return { view: 'chapter', slug: null, chapterId: chapter }
-  if (params.get('drill') === '1') return { view: 'drill', slug: null, drill: true }
+  if (route.kind === 'drill' || params.get('drill') === '1') return { view: 'drill', slug: null, drill: true }
+  if (route.kind === 'campaign') return { view: 'campaign', slug: null }
   return { view: 'home', slug: null }
 }
 
@@ -89,11 +90,12 @@ export default function App() {
     setLevelId(pick.id)
     setPlayKey((k) => k + 1)
     setView('drill')
-    if (currentPath() !== '/') navigateTo('/')
+    if (currentPath() !== '/drill') navigateTo('/drill')
   }
 
   const goApp = (next: View) => {
-    if (currentPath() !== '/') navigateTo('/')
+    const path = next === 'campaign' || next === 'chapter' || next === 'play' ? '/campaign' : '/'
+    if (currentPath() !== path) navigateTo(path)
     setPostSlug(null)
     setView(next)
   }
@@ -123,7 +125,7 @@ export default function App() {
     }
     setChapterId(target)
     setView('chapter')
-    navigateTo(`/?chapter=${target}`)
+    navigateTo(`/campaign?chapter=${target}`)
   }
 
   useEffect(() => {
@@ -141,6 +143,8 @@ export default function App() {
   useEffect(() => {
     if (view === 'blog') applyPageSeo({ kind: 'blog' }, lang)
     else if (view === 'contact') applyPageSeo({ kind: 'contact' }, lang)
+    else if (view === 'campaign' || view === 'chapter' || view === 'play') applyPageSeo({ kind: 'campaign' }, lang)
+    else if (view === 'drill') applyPageSeo({ kind: 'drill' }, lang)
     else if (view !== 'post') applyPageSeo({ kind: 'home' }, lang)
   }, [view, lang])
 
@@ -262,6 +266,7 @@ export default function App() {
                       onClick={() => {
                         setChapterId(ch.id)
                         setView('chapter')
+                        navigateTo(`/campaign?chapter=${ch.id}`)
                       }}
                       data-testid={`open-${ch.id}`}
                     >

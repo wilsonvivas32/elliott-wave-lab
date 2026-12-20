@@ -1,6 +1,7 @@
 ---
 title: "Corrective Wave Patterns Explained: Zigzags, Flats, and Triangles"
 excerpt: Corrections travel against the larger trend in three families. Zigzags are sharp 5-3-5 drops. Flats are sideways 3-3-5 pauses. Contracting triangles coil through five overlapping threes.
+seoTitle: "Zigzag Flat Triangle Patterns | Elliott Wave Corrections"
 description: Learn how to identify Elliott Wave zigzags, regular, expanded, and running flats, and contracting triangles, plus the traps that invalidate each count.
 date: 2026-12-19
 category: rules

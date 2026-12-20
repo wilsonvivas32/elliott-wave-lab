@@ -18,7 +18,7 @@ Progress and language persist in `localStorage`. Open any page with `?lang=en`, 
 
 ## SEO
 
-`npm run build` writes `dist/sitemap.xml`, `dist/robots.txt`, and per-route HTML shells for `/`, `/blog`, `/blog/<slug>`, and `/contact`. Canonical URLs use `https://www.elliot-wave-lab.com`. Each public page includes `hreflang` alternates for English, Spanish, French, and Portuguese.
+`npm run build` writes `dist/sitemap.xml`, `dist/robots.txt`, and per-route HTML shells for `/`, `/campaign`, `/drill`, `/blog`, `/blog/<slug>`, and `/contact`. Canonical URLs use `https://www.elliot-wave-lab.com`. Each public page includes `hreflang` alternates for English, Spanish, French, and Portuguese, Open Graph tags, and JSON-LD. The social preview image is `https://www.elliot-wave-lab.com/og-image.png`.
 
 ## Blog
 

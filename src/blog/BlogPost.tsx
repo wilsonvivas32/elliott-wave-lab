@@ -38,9 +38,11 @@ export function BlogPost({ slug, onBack, onPractice }: Props) {
           kind: 'post',
           slug,
           title: tx('blogNotFound'),
+          seoTitle: tx('blogNotFound'),
           description: tx('blogNotFoundLead'),
           date: '',
           inLanguage: lang,
+          keywords: tx('blogTitle'),
         },
         lang,
       )
@@ -51,9 +53,11 @@ export function BlogPost({ slug, onBack, onPractice }: Props) {
         kind: 'post',
         slug: post.slug,
         title: post.title,
+        seoTitle: post.seoTitle || post.title,
         description: post.description || post.excerpt,
         date: post.date,
         inLanguage: post.lang,
+        keywords: post.tags.join(', '),
       },
       lang,
     )

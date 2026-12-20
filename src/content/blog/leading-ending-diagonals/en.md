@@ -1,6 +1,7 @@
 ---
 title: "Leading and Ending Diagonals: Spotting Trend Reversals Early"
 excerpt: Diagonals are motive wedges. A Leading Diagonal opens Wave 1 or Wave A. An Ending Diagonal finishes Wave 5 or Wave C. Both allow Wave 4 to overlap Wave 1, then often reverse sharply.
+seoTitle: "Leading and Ending Diagonals | Elliott Wave Reversals"
 description: Learn Leading Diagonal 5-3-5-3-5 structure versus Ending Diagonal 3-3-3-3-3 structure, why Wave 4 overlaps Wave 1, and how post-diagonal reversals behave.
 date: 2026-12-19
 category: rules

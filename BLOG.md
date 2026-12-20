@@ -25,6 +25,7 @@ Each file starts with:
 title: The Three Unbreakable Rules of Elliott Wave Impulse Patterns
 excerpt: One or two sentences for the card and the article deck.
 description: Optional SEO meta description. Falls back to the excerpt.
+seoTitle: Optional 50–60 character document title. Falls back to `title`.
 date: 2026-12-19
 category: rules
 tags: [impulse, cardinal-rules]

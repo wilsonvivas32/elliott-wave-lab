@@ -2,6 +2,7 @@ import type { Messages } from './en'
 
 export const fr: Messages = {
   appName: 'Labo Elliott Wave DNA',
+  homeH1: 'Vagues d’Elliott : compter les vagues d’Elliott',
   tagline: 'Apprenez les règles DNA. Entraînez-vous sur des graphiques de trading.',
   disclaimer:
     'Pratique éducative uniquement. Ceci n’est pas un conseil en investissement. Trader comporte un risque de perte.',
@@ -44,10 +45,10 @@ export const fr: Messages = {
   badgeStreak10: 'Lecteur de vagues ×10',
   badgeChapter: 'Sceau de chapitre',
   noBadges: 'Réussissez des exercices pour gagner des badges.',
-  campaignTitle: 'Carte de campagne',
+  campaignTitle: 'Formation vagues d’Elliott',
   campaignLead:
     'Sept chapitres suivent le manuel Elliott Wave DNA : phases, impulsions, diagonales, corrections, Fibonacci, RSI et exécution.',
-  drillTitle: 'Entraînement infini',
+  drillTitle: 'Jeu vagues d’Elliott',
   drillLead: 'Exercices aléatoires de tous les chapitres. La série augmente le multiplicateur d’XP.',
   drillStart: 'Lancer l’entraînement',
   drillNext: 'Exercice suivant',
@@ -284,8 +285,8 @@ export const fr: Messages = {
   cancel: 'Annuler',
   menu: 'Menu',
   blogEyebrow: 'Notes Elliott Wave DNA',
-  blogTitle: 'Blog du labo',
-  blogLead: 'Articles courts et pratiques sur les mêmes règles, cartes de Fibonacci, RSI(13) et plans de trade que la campagne.',
+  blogTitle: 'Compter les vagues d’Elliott, Fibonacci et trading',
+  blogLead: 'Articles courts et pratiques pour compter les vagues d’Elliott, avec cartes de Fibonacci, RSI(13) et plans de trade de la campagne.',
   blogSearch: 'Rechercher des articles',
   blogSearchPlaceholder: 'Titres, tags ou extraits',
   blogFilterLabel: 'Filtrer par catégorie',
@@ -305,7 +306,7 @@ export const fr: Messages = {
   blogCatFibonacci: 'Fibonacci et RSI',
   blogCatTrading: 'Trading',
   contactEyebrow: 'Labo Elliott Wave DNA',
-  contactTitle: 'Contact',
+  contactTitle: 'Contact du labo vagues d’Elliott',
   contactLead: 'Envoyez une note sur la campagne, le blog ou la pratique Elliott Wave DNA. Les messages arrivent chez Wilson Vivas.',
   contactMeta: 'Contactez Wilson Vivas au Labo Elliott Wave DNA. Envoyez un message en anglais, espagnol, français ou portugais.',
   contactOwner: 'Responsable du labo : Wilson Vivas',
@@ -334,7 +335,7 @@ export const fr: Messages = {
   contactHoney: 'Laissez ce champ vide',
   footerOwner: 'Labo Elliott Wave DNA · Wilson Vivas',
   homeHeroLead:
-    'Un labo d’entraînement Elliott Wave interactif, fondé sur des règles, et un blog de trading multilingue. Entraînez la reconnaissance réelle des figures : vagues motrices, structures correctives, rapports de Fibonacci et règles d’invalidation — puis lancez le jeu.',
+    'Un jeu vagues d’Elliott et une formation interactive pour compter les vagues d’Elliott. Pratiquez les vagues d’impulsion et de correction, les retracements de Fibonacci et le trading vagues d’Elliott, puis lancez le jeu.',
   homeAboutEyebrow: 'La plateforme',
   homeAboutTitle: 'À quoi sert Elliott Wave Lab',
   homeAboutLead:
@@ -343,13 +344,13 @@ export const fr: Messages = {
     'La campagne, l’entraînement infini et le blog quotidien partagent le même programme. Vous étudiez les phases motrice et corrective, étiquetez des graphiques de trading, repérez les décomptes qui cassent une règle cardinale, et placez Fibonacci et la confirmation RSI avant une entrée simulée.',
   homeAboutP2:
     'Tout est disponible en anglais, espagnol, français et portugais. La progression reste sur cet appareil, vous pouvez donc vous entraîner sans créer de compte.',
-  homePillarMotiveTitle: 'Vagues motrices',
+  homePillarMotiveTitle: 'Vagues d’impulsion et motrices',
   homePillarMotiveBody:
     'Impulsions, extensions, diagonales de départ et diagonales terminales — les structures en cinq vagues qui avancent avec la tendance supérieure.',
-  homePillarCorrectiveTitle: 'Structures correctives',
+  homePillarCorrectiveTitle: 'Vagues de correction A-B-C',
   homePillarCorrectiveBody:
     'Zigzags, plats, triangles et combinaisons complexes. Apprenez à distinguer un repli d’une nouvelle tendance avant de prendre le contre-pied du mouvement.',
-  homePillarFibTitle: 'Rapports de Fibonacci',
+  homePillarFibTitle: 'Retracements de Fibonacci',
   homePillarFibBody:
     'Cartes DNA de retracement et d’expansion pour les vagues 2, 3, 4, 5 et C, plus la divergence RSI(13) comme confirmation.',
   homePillarInvalidTitle: 'Règles d’invalidation',
@@ -418,7 +419,7 @@ export const fr: Messages = {
   homeFaqEyebrow: 'Questions',
   homeFaqTitle: 'FAQ',
   homeFaqLead: 'D’abord la réponse courte. Ouvrez une question si vous voulez la version longue.',
-  homeFaq1Q: 'Le Labo Elliott Wave DNA est-il un conseil en investissement ?',
+  homeFaq1Q: 'Le labo des vagues d’Elliott est-il un conseil en investissement ?',
   homeFaq1A:
     'Non. Le labo est une pratique éducative uniquement. Trader comporte un risque de perte. Utilisez les exercices pour entraîner la reconnaissance des figures et la discipline des règles, puis appliquez votre propre processus de risque si vous tradez.',
   homeFaq2Q: 'Faut-il un compte pour enregistrer la progression ?',
@@ -427,13 +428,13 @@ export const fr: Messages = {
   homeFaq3Q: 'Quelles langues le labo prend-il en charge ?',
   homeFaq3A:
     'Anglais, espagnol, français et portugais. Utilisez les drapeaux de l’en-tête : États-Unis, Espagne, France et Brésil. La campagne, le blog, la page contact et cette page d’accueil suivent la langue choisie.',
-  homeFaq4Q: 'Comment le blog s’articule-t-il avec le jeu ?',
+  homeFaq4Q: 'Comment le blog s’articule-t-il avec le jeu vagues d’Elliott ?',
   homeFaq4A:
     'Le blog quotidien explique les mêmes règles DNA dans des articles courts. Chaque billet peut vous renvoyer au chapitre correspondant pour pratiquer l’idée sur un graphique, au lieu de seulement la lire.',
-  homeFaq5Q: 'Qui a créé le Labo Elliott Wave DNA ?',
+  homeFaq5Q: 'Qui a créé le labo des vagues d’Elliott ?',
   homeFaq5A:
     'Wilson Vivas. Le programme s’appuie sur le manuel Elliott Wave DNA. Les messages de contact du site arrivent chez Wilson.',
-  homeFaq6Q: 'Les traders expérimentés peuvent-ils encore en bénéficier ?',
+  homeFaq6Q: 'La formation vagues d’Elliott aide-t-elle encore les traders experts ?',
   homeFaq6A:
     'Oui. La campagne est assez structurée pour une première étude sérieuse des règles, et l’entraînement infini plus le simulateur sont faits pour la répétition. Les professionnels utilisent le labo pour garder affûtés l’invalidation, les cartes de Fibonacci et la lecture impulsif versus correctif.',
   homeExpand: 'Lire la suite',

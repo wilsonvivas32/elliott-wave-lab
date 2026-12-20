@@ -1,6 +1,7 @@
 ---
 title: "Entrées conservatrices vs agressives : trader les corrections avec un risque défini"
 excerpt: Le manuel DNA sépare l’exécution en deux styles. Le conservateur prend moins de setups, dans le sens de la tendance supérieure. L’agressif trade plus souvent, avec un rendement minimal plus bas et le droit de fader.
+seoTitle: "Trading vagues d'Elliott | Entrées prudentes vs agressives"
 description: Comparez les entrées conservatrices et agressives Elliott Wave DNA pour la vague 3, la vague 5 et la vague C du zigzag, avec stops, cibles et ratio minimal.
 date: 2026-12-17
 category: trading

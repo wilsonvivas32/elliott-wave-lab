@@ -1,7 +1,8 @@
 ---
 title: "Diagonais iniciais e finais: detetar inversões de tendência cedo"
 excerpt: As diagonais são cunhas motrizes. Uma Diagonal Inicial abre a Onda 1 ou a Onda A. Uma Diagonal Final fecha a Onda 5 ou a Onda C. Ambas permitem que a Onda 4 sobreponha a Onda 1 e depois costumam inverter com brusquidão.
-description: Aprenda a estrutura 5-3-5-3-5 da Diagonal Inicial face à 3-3-3-3-3 da Diagonal Final, porque a Onda 4 sobrepõe a Onda 1 e como se comportam as inversões posteriores.
+seoTitle: "Diagonais de Elliott | Inversões de tendência cedo"
+description: Aprenda a estrutura 5-3-5-3-5 da Diagonal Inicial face à 3-3-3-3-3 da Diagonal Final, porque a Onda 4 sobrepõe a Onda 1 e como invertem depois do padrão.
 date: 2026-12-19
 category: rules
 tags: [diagonal, diagonal-inicial, diagonal-final, onda-4, inversao]

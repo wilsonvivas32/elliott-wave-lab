@@ -1,7 +1,8 @@
 ---
 title: "Vagues étendues : compter la structure motrice à neuf vagues"
 excerpt: Quand la vague 1, 3 ou 5 se subdivise en un autre cinq, un mouvement moteur imprime neuf vagues au lieu de cinq. Une seule de ces trois vagues peut s’étendre, et les trois règles cardinales décident toujours si le décompte est légal.
-description: Découvrez comment les vagues étendues d’Elliott Wave DNA forment une structure motrice à neuf vagues, pourquoi une seule des vagues 1, 3 et 5 peut s’étendre, et comment une vague 3 étendue change l’entrée de la vague 5 et la lecture du RSI(13).
+seoTitle: "Vagues étendues d'Elliott | Structure à neuf vagues"
+description: Découvrez comment les vagues étendues d'Elliott forment une structure motrice à neuf vagues, et pourquoi une seule des vagues 1, 3 et 5 peut s'étendre.
 date: 2026-12-20
 category: rules
 tags: [vagues-etendues, extension, neuf-vagues, impulsion, vague-3]

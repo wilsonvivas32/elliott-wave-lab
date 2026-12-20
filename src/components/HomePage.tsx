@@ -92,7 +92,7 @@ export function HomePage({ onCampaign, onDrill, onProgress, onBlog, onContact }:
     <div className="home-stack">
       <section className="hero card" aria-labelledby="home-hero-title">
         <p className="eyebrow">{tx('sourceNote')}</p>
-        <h1 id="home-hero-title">{tx('appName')}</h1>
+        <h1 id="home-hero-title">{tx('homeH1')}</h1>
         <p className="home-hero-lead">{tx('homeHeroLead')}</p>
         <div className="row">
           <button type="button" className="primary" onClick={onCampaign} data-testid="enter-campaign">

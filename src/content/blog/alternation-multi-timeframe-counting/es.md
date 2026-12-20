@@ -1,6 +1,7 @@
 ---
 title: "La regla de alternancia y el conteo de ondas en varios marcos temporales"
 excerpt: La Onda 2 y la Onda 4 suelen alternar entre correcciones bruscas y laterales. Ancla primero el conteo en 4H o 1H, y baja a 5M solo para ejecutar la pausa que el marco mayor ya nombró.
+seoTitle: "Alternancia de Elliott | Conteo en varios marcos temporales"
 description: Aprende la alternancia de Elliott entre la Onda 2 y la Onda 4, y cómo cerrar un conteo de 4H o 1H antes de usar el gráfico de 5 minutos para ejecutar.
 date: 2026-12-19
 category: trading

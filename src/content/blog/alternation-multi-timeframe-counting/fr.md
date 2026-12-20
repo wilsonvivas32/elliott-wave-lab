@@ -1,7 +1,8 @@
 ---
 title: "La règle d’alternance et le décompte des vagues sur plusieurs unités de temps"
 excerpt: La vague 2 et la vague 4 alternent souvent entre corrections vives et latérales. Ancrez d’abord le décompte en 4H ou 1H, puis zoomez en 5M seulement pour exécuter la pause que l’unité supérieure a déjà nommée.
-description: Apprenez l’alternance Elliott entre la vague 2 et la vague 4, et comment verrouiller un décompte 4H ou 1H avant d’utiliser le graphique 5 minutes pour l’exécution.
+seoTitle: "Alternance Elliott | Décompte multi-unités de temps"
+description: Apprenez l’alternance Elliott entre la vague 2 et la vague 4, et comment verrouiller un décompte 4H ou 1H avant d’utiliser le graphique 5 minutes.
 date: 2026-12-19
 category: trading
 tags: [alternance, multi-unites, vague-2, vague-4, 4h, 5m]

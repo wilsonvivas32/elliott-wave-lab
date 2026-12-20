@@ -84,5 +84,6 @@ export function toFrontmatter(data: Record<string, string | string[]>, slug: str
     tags: asList(data.tags),
     practice: PRACTICES.includes(practice as PracticeTarget) ? (practice as PracticeTarget) : 'drill',
     description: asString(data.description) || undefined,
+    seoTitle: asString(data.seoTitle) || undefined,
   }
 }

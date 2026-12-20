@@ -1,7 +1,8 @@
 ---
 title: "Figures correctives expliquées : zigzags, plats et triangles"
 excerpt: Les corrections voyagent contre la tendance supérieure en trois familles. Le zigzag est une baisse vive 5-3-5. Le plat est une pause latérale 3-3-5. Le triangle contractant s’enroule en cinq trois qui se chevauchent.
-description: Apprenez à identifier les zigzags Elliott, les plats régulier, élargi et courant, et les triangles contractants, ainsi que les pièges qui invalident chaque décompte.
+seoTitle: "Zigzag plat triangle | Corrections vagues d'Elliott"
+description: Apprenez à identifier les zigzags Elliott, les plats régulier, élargi et courant, et les triangles contractants, ainsi que les pièges qui invalident le compte.
 date: 2026-12-19
 category: rules
 tags: [corrections, zigzag, plat, triangle, vague-2, vague-4]
