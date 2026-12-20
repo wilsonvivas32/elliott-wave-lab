@@ -1,7 +1,8 @@
 ---
 title: Combining Fibonacci Ratios and RSI(13) to Spot Wave 3 and Wave 5
 excerpt: Fibonacci maps where Waves 2, 3, 4, and 5 usually finish. RSI(13) divergence tells you when Wave 5 or Wave C is running out of momentum.
-description: Use the Elliott Wave DNA Fibonacci set and RSI(13) divergence to locate Wave 3 extensions and Wave 5 or Wave C exhaustion.
+seoTitle: "Fibonacci Retracement and Extension | Elliott Waves 3 and 5"
+description: Use the Elliott Wave DNA Fibonacci set and RSI(13) divergence to locate Wave 3 extensions and Wave 5 or Wave C exhaustion on the chart before entry.
 date: 2026-12-18
 category: fibonacci
 tags: [fibonacci, rsi-13, wave-3, wave-5, divergence]

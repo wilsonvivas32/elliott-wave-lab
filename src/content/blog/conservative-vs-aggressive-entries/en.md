@@ -1,6 +1,7 @@
 ---
 title: "Conservative vs. Aggressive Entries: Trading Corrections with Defined Risk"
 excerpt: The DNA manual splits execution into two styles. Conservative trades fewer setups with the larger trend. Aggressive trades more often, with tighter reward and permission to fade.
+seoTitle: "Elliott Wave Trading Strategy | Conservative vs Aggressive"
 description: Compare Elliott Wave DNA conservative and aggressive entries for Wave 3, Wave 5, and Zig-Zag Wave C, including stops, targets, and minimum reward-to-risk.
 date: 2026-12-17
 category: trading

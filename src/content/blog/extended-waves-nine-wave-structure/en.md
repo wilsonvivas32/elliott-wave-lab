@@ -1,7 +1,8 @@
 ---
 title: "Extended Waves: Counting the Nine-Wave Motive Structure"
 excerpt: When Wave 1, 3, or 5 subdivides into another five, a motive move prints nine waves instead of five. Only one of those three waves may extend, and the three cardinal rules still decide whether the count is legal.
-description: Learn how Elliott Wave DNA extended waves form a nine-wave motive structure, why only one of Waves 1, 3, and 5 can extend, and how an extended Wave 3 changes the Wave 5 entry and the RSI(13) read.
+seoTitle: "Extended Elliott Waves | Counting Nine-Wave Motive Moves"
+description: Learn how Elliott Wave extended waves form a nine-wave motive structure, why only one of Waves 1, 3, and 5 can extend, and how Wave 3 changes Wave 5.
 date: 2026-12-20
 category: rules
 tags: [extended-waves, extension, nine-wave, impulse, wave-3]

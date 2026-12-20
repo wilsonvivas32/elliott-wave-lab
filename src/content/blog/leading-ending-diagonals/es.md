@@ -1,7 +1,8 @@
 ---
 title: "Diagonales iniciales y finales: detectar giros de tendencia pronto"
 excerpt: Las diagonales son cuñas motrices. Una Diagonal Inicial abre la Onda 1 o la Onda A. Una Diagonal Final cierra la Onda 5 o la Onda C. Ambas permiten que la Onda 4 solape la Onda 1 y luego suelen girar con brusquedad.
-description: Aprende la estructura 5-3-5-3-5 de la Diagonal Inicial frente a la 3-3-3-3-3 de la Diagonal Final, por qué la Onda 4 solapa la Onda 1 y cómo se comportan los giros posteriores.
+seoTitle: "Diagonales de Elliott | Giros de tendencia tempranos"
+description: Aprende la estructura 5-3-5-3-5 de la Diagonal Inicial frente a la 3-3-3-3-3 de la Diagonal Final, por qué la Onda 4 solapa la Onda 1 y cómo giran después.
 date: 2026-12-19
 category: rules
 tags: [diagonal, diagonal-inicial, diagonal-final, onda-4, giro]

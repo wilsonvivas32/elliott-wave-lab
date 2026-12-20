@@ -2,6 +2,7 @@ import type { Messages } from './en'
 
 export const pt: Messages = {
   appName: 'Laboratório Elliott Wave DNA',
+  homeH1: 'Ondas de Elliott: como contar ondas de Elliott',
   tagline: 'Aprenda as regras do DNA. Pratique em gráficos de trading.',
   disclaimer:
     'Apenas prática educativa. Não é aconselhamento de investimento. Operar envolve risco de perda.',
@@ -44,10 +45,10 @@ export const pt: Messages = {
   badgeStreak10: 'Leitor de ondas ×10',
   badgeChapter: 'Selo de capítulo',
   noBadges: 'Conclua práticas para ganhar medalhas.',
-  campaignTitle: 'Mapa da campanha',
+  campaignTitle: 'Prática ondas de Elliott',
   campaignLead:
     'Sete capítulos seguem o manual Elliott Wave DNA: fases, impulsos, diagonais, correções, Fibonacci, RSI e execução.',
-  drillTitle: 'Prática infinita',
+  drillTitle: 'Jogo ondas de Elliott',
   drillLead: 'Exercícios aleatórios de todos os capítulos. A sequência aumenta o multiplicador de XP.',
   drillStart: 'Começar prática',
   drillNext: 'Próximo exercício',
@@ -284,8 +285,8 @@ export const pt: Messages = {
   cancel: 'Cancelar',
   menu: 'Menu',
   blogEyebrow: 'Notas de Elliott Wave DNA',
-  blogTitle: 'Blog do laboratório',
-  blogLead: 'Artigos curtos e práticos sobre as mesmas regras, mapas de Fibonacci, RSI(13) e planos de trade da campanha.',
+  blogTitle: 'Como contar ondas de Elliott, Fibonacci e trading',
+  blogLead: 'Artigos curtos e práticos sobre como contar ondas de Elliott, mapas de Fibonacci, RSI(13) e planos de trade da campanha.',
   blogSearch: 'Pesquisar artigos',
   blogSearchPlaceholder: 'Pesquise títulos, etiquetas ou excertos',
   blogFilterLabel: 'Filtrar por categoria',
@@ -305,7 +306,7 @@ export const pt: Messages = {
   blogCatFibonacci: 'Fibonacci e RSI',
   blogCatTrading: 'Trading',
   contactEyebrow: 'Laboratório Elliott Wave DNA',
-  contactTitle: 'Contato',
+  contactTitle: 'Contato do laboratório de ondas de Elliott',
   contactLead: 'Envie uma nota sobre a campanha, o blog ou a prática de Elliott Wave DNA. As mensagens chegam a Wilson Vivas.',
   contactMeta: 'Fale com Wilson Vivas no Laboratório Elliott Wave DNA. Envie uma mensagem em inglês, espanhol, francês ou português.',
   contactOwner: 'Responsável pelo laboratório: Wilson Vivas',
@@ -334,7 +335,7 @@ export const pt: Messages = {
   contactHoney: 'Deixe este campo vazio',
   footerOwner: 'Laboratório Elliott Wave DNA · Wilson Vivas',
   homeHeroLead:
-    'Um laboratório interativo de treinamento em Elliott Wave, baseado em regras, e um blog de trading multilíngue. Treine o reconhecimento real de padrões em ondas motrizes, estruturas corretivas, relações de Fibonacci e regras de invalidação — e entre no jogo.',
+    'Um jogo ondas de Elliott e um curso interativo para aprender como contar ondas de Elliott. Pratique ondas de impulso e correção, retração de Fibonacci e trading ondas de Elliott, e entre no jogo.',
   homeAboutEyebrow: 'A plataforma',
   homeAboutTitle: 'Sobre o que é o Elliott Wave Lab',
   homeAboutLead:
@@ -343,13 +344,13 @@ export const pt: Messages = {
     'A campanha, a prática infinita e o blog diário compartilham o mesmo currículo. Você estuda as fases motriz e corretiva, rotula gráficos de trading, pega contagens que quebram uma regra cardinal e marca Fibonacci e confirmação de RSI antes de uma entrada simulada.',
   homeAboutP2:
     'Tudo está disponível em inglês, espanhol, francês e português. O progresso fica neste dispositivo, então você pode praticar sem criar uma conta.',
-  homePillarMotiveTitle: 'Ondas motrizes',
+  homePillarMotiveTitle: 'Ondas de impulso e motrizes',
   homePillarMotiveBody:
     'Impulsos, extensões, diagonais iniciais e diagonais finais — as estruturas de cinco ondas que andam com a tendência maior.',
-  homePillarCorrectiveTitle: 'Estruturas corretivas',
+  homePillarCorrectiveTitle: 'Ondas de correção A-B-C',
   homePillarCorrectiveBody:
     'Zig-zags, planas, triângulos e combinações complexas. Aprenda a distinguir um recuo de uma tendência nova antes de ir contra o movimento.',
-  homePillarFibTitle: 'Relações de Fibonacci',
+  homePillarFibTitle: 'Retração de Fibonacci',
   homePillarFibBody:
     'Mapas DNA de retração e expansão para as ondas 2, 3, 4, 5 e C, mais a divergência do RSI(13) como confirmação.',
   homePillarInvalidTitle: 'Regras de invalidação',
@@ -418,7 +419,7 @@ export const pt: Messages = {
   homeFaqEyebrow: 'Perguntas',
   homeFaqTitle: 'Perguntas frequentes',
   homeFaqLead: 'Primeiro a resposta curta. Abra uma pergunta se quiser a versão longa.',
-  homeFaq1Q: 'O Laboratório Elliott Wave DNA é aconselhamento de investimento?',
+  homeFaq1Q: 'O laboratório de ondas de Elliott é aconselhamento de investimento?',
   homeFaq1A:
     'Não. O laboratório é apenas prática educativa. Operar envolve risco de perda. Use os exercícios para treinar reconhecimento de padrões e disciplina de regras, depois aplique o seu próprio processo de risco se você opera.',
   homeFaq2Q: 'Preciso de uma conta para salvar o progresso?',
@@ -427,13 +428,13 @@ export const pt: Messages = {
   homeFaq3Q: 'Quais idiomas o laboratório oferece?',
   homeFaq3A:
     'Inglês, espanhol, francês e português. Use as bandeiras do cabeçalho: Estados Unidos, Espanha, França e Brasil. A campanha, o blog, a página de contato e esta página inicial seguem o idioma escolhido.',
-  homeFaq4Q: 'Como o blog se encaixa com o jogo?',
+  homeFaq4Q: 'Como o blog se encaixa com o jogo ondas de Elliott?',
   homeFaq4A:
     'O blog diário explica as mesmas regras DNA em artigos curtos. Cada post pode levar você de volta ao capítulo correspondente para praticar a ideia em um gráfico, em vez de só lê-la.',
-  homeFaq5Q: 'Quem criou o Laboratório Elliott Wave DNA?',
+  homeFaq5Q: 'Quem criou o laboratório de ondas de Elliott?',
   homeFaq5A:
     'Wilson Vivas. O currículo se baseia no manual Elliott Wave DNA. As mensagens de contato do site chegam a Wilson.',
-  homeFaq6Q: 'Traders experientes ainda se beneficiam?',
+  homeFaq6Q: 'A prática ondas de Elliott ainda ajuda traders experientes?',
   homeFaq6A:
     'Sim. A campanha é estruturada o bastante para um primeiro estudo sério das regras, e a prática infinita mais o simulador foram feitos para repetição. Profissionais usam o laboratório para manter afiadas a invalidação, os mapas de Fibonacci e a leitura impulsivo versus corretivo.',
   homeExpand: 'Ler mais',

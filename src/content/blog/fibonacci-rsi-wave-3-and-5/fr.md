@@ -1,7 +1,8 @@
 ---
 title: Combiner les ratios de Fibonacci et le RSI(13) pour repérer la vague 3 et la vague 5
 excerpt: Fibonacci indique où les vagues 2, 3, 4 et 5 se terminent en général. La divergence du RSI(13) signale quand la vague 5 ou la vague C n’a plus d’élan.
-description: Utilisez l’ensemble de Fibonacci Elliott Wave DNA et la divergence du RSI(13) pour situer les extensions de vague 3 et l’épuisement de la vague 5 ou de la vague C.
+seoTitle: "Retracements de Fibonacci | Vague 3 et vague 5 d'Elliott"
+description: Utilisez l’ensemble de Fibonacci Elliott Wave DNA et la divergence du RSI(13) pour situer les extensions de vague 3 et l’épuisement de la vague 5 ou C.
 date: 2026-12-18
 category: fibonacci
 tags: [fibonacci, rsi-13, vague-3, vague-5, divergence]

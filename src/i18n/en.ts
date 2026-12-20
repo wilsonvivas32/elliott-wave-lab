@@ -1,5 +1,6 @@
 export const en = {
   appName: 'Elliott Wave DNA Lab',
+  homeH1: 'Elliott Wave Lab: how to count Elliott waves',
   tagline: 'Learn the DNA rules. Practice on live-style charts.',
   disclaimer:
     'Educational practice only. Not investment advice. Markets involve risk of loss.',
@@ -42,10 +43,10 @@ export const en = {
   badgeStreak10: 'Wave reader ×10',
   badgeChapter: 'Chapter seal',
   noBadges: 'Clear drills to earn badges.',
-  campaignTitle: 'Campaign map',
+  campaignTitle: 'Elliott Wave practice campaign',
   campaignLead:
     'Seven chapters follow the Elliott Wave DNA manual: phases, impulses, diagonals, corrections, Fibonacci, RSI, and trade execution.',
-  drillTitle: 'Endless practice',
+  drillTitle: 'Elliott Wave game drills',
   drillLead: 'Random chart drills from every chapter. Streaks raise the XP multiplier.',
   drillStart: 'Start drill',
   drillNext: 'Next random drill',
@@ -282,8 +283,8 @@ export const en = {
   cancel: 'Cancel',
   menu: 'Menu',
   blogEyebrow: 'Elliott Wave DNA notes',
-  blogTitle: 'Lab blog',
-  blogLead: 'Short, practical articles on the same rules, Fibonacci maps, RSI(13), and trade plans used in the campaign.',
+  blogTitle: 'Elliott Wave rules, Fibonacci, and trading notes',
+  blogLead: 'Short, practical articles on how to count Elliott waves, Fibonacci maps, RSI(13), and trade plans used in the campaign.',
   blogSearch: 'Search articles',
   blogSearchPlaceholder: 'Search titles, tags, or excerpts',
   blogFilterLabel: 'Filter by category',
@@ -303,7 +304,7 @@ export const en = {
   blogCatFibonacci: 'Fibonacci & RSI',
   blogCatTrading: 'Trading',
   contactEyebrow: 'Elliott Wave DNA Lab',
-  contactTitle: 'Contact',
+  contactTitle: 'Contact Elliott Wave Lab',
   contactLead: 'Send a note about the campaign, the blog, or Elliott Wave DNA practice. Messages go to Wilson Vivas.',
   contactMeta: 'Contact Wilson Vivas at Elliott Wave DNA Lab. Send a message in English, Spanish, French, or Portuguese.',
   contactOwner: 'Lab owner: Wilson Vivas',
@@ -332,7 +333,7 @@ export const en = {
   contactHoney: 'Leave this field empty',
   footerOwner: 'Elliott Wave DNA Lab · Wilson Vivas',
   homeHeroLead:
-    'An interactive, rules-based Elliott Wave training lab and multilingual trading blog. Train real chart pattern recognition across motive waves, corrective structures, Fibonacci relationships, and invalidation rules — then jump into the game.',
+    'An interactive Elliott Wave course and game for traders who want to learn how to count Elliott waves. Practice Elliott Wave labeling on motive waves, A-B-C corrections, Fibonacci retracement and extension, and wave invalidation levels — then jump into the game.',
   homeAboutEyebrow: 'The platform',
   homeAboutTitle: 'What Elliott Wave Lab is about',
   homeAboutLead:
@@ -341,16 +342,16 @@ export const en = {
     'The campaign, endless drills, and daily blog share one curriculum. You study motive and corrective phases, label live-style charts, catch counts that break a cardinal rule, and map Fibonacci and RSI confirmation before a simulated entry.',
   homeAboutP2:
     'Everything is available in English, Spanish, French, and Portuguese. Progress stays on this device, so you can practice without creating an account.',
-  homePillarMotiveTitle: 'Motive waves',
+  homePillarMotiveTitle: 'Motive and impulse waves',
   homePillarMotiveBody:
-    'Impulses, extensions, leading diagonals, and ending diagonals — the five-wave structures that travel with the larger trend.',
-  homePillarCorrectiveTitle: 'Corrective structures',
+    'Impulses, extensions, leading diagonals, and ending diagonals — the five-wave motive structures that travel with the larger trend.',
+  homePillarCorrectiveTitle: 'A-B-C corrections',
   homePillarCorrectiveBody:
-    'Zig-zags, flats, triangles, and complex combinations. Learn to tell a pullback from a new trend before you fade the move.',
-  homePillarFibTitle: 'Fibonacci relationships',
+    'Zigzag, flat, and triangle patterns, plus complex combinations. Learn to tell a pullback from a new trend before you fade the move.',
+  homePillarFibTitle: 'Fibonacci retracement and extension',
   homePillarFibBody:
     'DNA retracement and expansion maps for waves 2, 3, 4, 5, and C, plus RSI(13) divergence as confirmation.',
-  homePillarInvalidTitle: 'Invalidation rules',
+  homePillarInvalidTitle: 'Wave invalidation levels',
   homePillarInvalidBody:
     'Cardinal lines that kill a count: Wave 2 beyond the origin, Wave 3 as the shortest, Wave 4 overlap, and failed corrective rules.',
   homeAboutMore: 'Deeper look at the curriculum',
@@ -416,7 +417,7 @@ export const en = {
   homeFaqEyebrow: 'Questions',
   homeFaqTitle: 'FAQ',
   homeFaqLead: 'Short answers first. Open a question if you want the longer version.',
-  homeFaq1Q: 'Is Elliott Wave DNA Lab investment advice?',
+  homeFaq1Q: 'Is Elliott Wave Lab investment advice?',
   homeFaq1A:
     'No. The lab is educational practice only. Markets involve risk of loss. Use the drills to train pattern recognition and rule discipline, then apply your own risk process if you trade.',
   homeFaq2Q: 'Do I need an account to save progress?',
@@ -425,13 +426,13 @@ export const en = {
   homeFaq3Q: 'Which languages does the lab support?',
   homeFaq3A:
     'English, Spanish, French, and Portuguese. Use the country flags in the header: United States, Spain, France, and Brazil. The campaign, blog, contact page, and this homepage all follow the selected language.',
-  homeFaq4Q: 'How does the blog fit with the game?',
+  homeFaq4Q: 'How does the blog fit with the Elliott Wave game?',
   homeFaq4A:
     'The daily blog explains the same DNA rules in short articles. Each post can send you back to the matching campaign chapter so you practice the idea on a chart instead of only reading it.',
-  homeFaq5Q: 'Who created Elliott Wave DNA Lab?',
+  homeFaq5Q: 'Who created Elliott Wave Lab?',
   homeFaq5A:
     'Wilson Vivas. The curriculum is grounded in the Elliott Wave DNA manual. Contact messages from the site go to Wilson.',
-  homeFaq6Q: 'Can experienced traders still benefit?',
+  homeFaq6Q: 'Can experienced traders still use Elliott Wave practice?',
   homeFaq6A:
     'Yes. The campaign is structured enough for a first serious study of the rules, and the endless drills plus trade simulator are built for repetition. Professionals use the lab to keep invalidation, Fibonacci maps, and impulsive-versus-corrective reads sharp.',
   homeExpand: 'Read more',

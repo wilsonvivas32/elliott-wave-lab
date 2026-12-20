@@ -1,7 +1,8 @@
 ---
 title: "The Rule of Alternation and Multi-Timeframe Wave Counting"
 excerpt: Wave 2 and Wave 4 tend to alternate between sharp and sideways corrections. Anchor the count on 4H or 1H first, then zoom to 5M only to execute the pause the higher timeframe already named.
-description: Learn Elliott Wave alternation between Wave 2 and Wave 4, and how to lock a 4H or 1H count before using the 5-minute chart for execution.
+seoTitle: "Elliott Wave Alternation | Multi-Timeframe Counting"
+description: Learn Elliott Wave alternation between Wave 2 and Wave 4, and how to lock a 4H or 1H count before using the 5-minute chart for Elliott Wave execution.
 date: 2026-12-19
 category: trading
 tags: [alternation, multi-timeframe, wave-2, wave-4, 4h, 5m]

@@ -66,6 +66,7 @@ export function getPost(slug: string, lang: Lang): LocalizedPost | null {
     title: localized.title,
     excerpt: localized.excerpt,
     description: localized.description,
+    seoTitle: localized.seoTitle,
     date: localized.date || entry.date,
     category: localized.category || entry.category,
     tags: localized.tags.length ? localized.tags : entry.tags,

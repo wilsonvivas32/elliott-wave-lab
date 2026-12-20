@@ -1,6 +1,7 @@
 ---
 title: "Patrones correctivos explicados: Zig-Zag, Planas y Triángulos"
 excerpt: Las correcciones viajan contra la tendencia mayor en tres familias. El Zig-Zag es una caída brusca 5-3-5. La Plana es una pausa lateral 3-3-5. El triángulo contractivo se enrolla en cinco tres solapados.
+seoTitle: "Patrones zigzag plana triángulo | Correcciones de Elliott"
 description: Aprende a identificar Zig-Zag, Planas Regular, Expansiva y Corredora, y triángulos contractivos de Elliott, más las trampas que invalidan cada conteo.
 date: 2026-12-19
 category: rules

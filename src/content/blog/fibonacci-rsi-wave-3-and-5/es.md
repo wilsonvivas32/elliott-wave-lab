@@ -1,6 +1,7 @@
 ---
 title: Combinar ratios de Fibonacci y RSI(13) para localizar la Onda 3 y la Onda 5
 excerpt: Fibonacci indica dónde suelen terminar las Ondas 2, 3, 4 y 5. La divergencia del RSI(13) avisa cuando la Onda 5 o la Onda C se quedan sin impulso.
+seoTitle: "Retrocesos de Fibonacci | Onda 3 y Onda 5 de Elliott"
 description: Usa el conjunto Fibonacci de Elliott Wave DNA y la divergencia del RSI(13) para localizar extensiones de Onda 3 y el agotamiento de la Onda 5 o la Onda C.
 date: 2026-12-18
 category: fibonacci

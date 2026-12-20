@@ -1,7 +1,8 @@
 ---
 title: "Ondas estendidas: contar a estrutura motriz de nove ondas"
 excerpt: Quando a Onda 1, 3 ou 5 se subdivide em outro cinco, um movimento motriz imprime nove ondas em vez de cinco. Só uma dessas três ondas pode se estender, e as três regras cardinais continuam a decidir se a contagem é legal.
-description: Aprenda como as ondas estendidas do Elliott Wave DNA formam uma estrutura motriz de nove ondas, por que só uma das Ondas 1, 3 e 5 pode se estender, e como uma Onda 3 estendida muda a entrada da Onda 5 e a leitura do RSI(13).
+seoTitle: "Ondas estendidas de Elliott | Contagem de nove ondas"
+description: Aprenda como as ondas estendidas de Elliott formam uma estrutura motriz de nove ondas, e por que só uma das Ondas 1, 3 e 5 pode se estender no impulso.
 date: 2026-12-20
 category: rules
 tags: [ondas-estendidas, extensao, nove-ondas, impulso, onda-3]

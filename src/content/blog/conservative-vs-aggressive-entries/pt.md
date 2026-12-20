@@ -1,7 +1,8 @@
 ---
 title: "Entradas conservadoras vs agressivas: operar correções com risco definido"
 excerpt: O manual DNA divide a execução em dois estilos. O conservador opera menos setups a favor da tendência maior. O agressivo opera mais vezes, com menos recompensa mínima e permissão para ir contra.
-description: Compare as entradas conservadoras e agressivas do Elliott Wave DNA para a Onda 3, a Onda 5 e a Onda C do Zig-Zag, com stops, alvos e rácio mínimo.
+seoTitle: "Trading ondas de Elliott | Conservador vs agressivo"
+description: Compare as entradas conservadoras e agressivas do Elliott Wave DNA para a Onda 3, a Onda 5 e a Onda C do Zig-Zag, com stops, alvos e rácio mínimo de risco.
 date: 2026-12-17
 category: trading
 tags: [conservador, agressivo, onda-3, onda-5, onda-c, risco]

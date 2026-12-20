@@ -1,7 +1,8 @@
 ---
 title: Las tres reglas inquebrantables de los impulsos de Elliott
 excerpt: La Onda 2, la Onda 3 y la Onda 4 tienen un límite duro. Si una sola falla, el conteo impulsivo es inválido, por convincente que se vea el gráfico.
-description: Aprende las tres reglas cardinales de Elliott Wave DNA para impulsos: origen de la Onda 2, Onda 3 nunca la más corta y Onda 4 sin solape.
+seoTitle: "Reglas de ondas de Elliott | Tres leyes del impulso"
+description: Aprende las tres reglas cardinales de las ondas de Elliott para impulsos: origen de la Onda 2, Onda 3 nunca la más corta y Onda 4 sin solape con la 1.
 date: 2026-12-19
 category: rules
 tags: [impulso, reglas-cardinales, onda-2, onda-3, onda-4]

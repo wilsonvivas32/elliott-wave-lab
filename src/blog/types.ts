@@ -12,6 +12,7 @@ export type BlogFrontmatter = {
   tags: string[]
   practice: PracticeTarget
   description?: string
+  seoTitle?: string
 }
 
 export type LocalizedPost = BlogFrontmatter & {

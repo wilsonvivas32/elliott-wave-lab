@@ -1,7 +1,8 @@
 ---
 title: As três regras inquebráveis dos impulsos de Elliott
 excerpt: A Onda 2, a Onda 3 e a Onda 4 têm cada uma um limite rígido. Se qualquer uma falhar, a contagem impulsiva é inválida, por mais convincente que o gráfico pareça.
-description: Aprenda as três regras cardinais do Elliott Wave DNA para impulsos: origem da Onda 2, Onda 3 nunca a mais curta e Onda 4 sem sobreposição.
+seoTitle: "Regras das ondas de Elliott | Três leis do impulso"
+description: Aprenda as três regras cardinais das ondas de Elliott para impulsos: origem da Onda 2, Onda 3 nunca a mais curta e Onda 4 sem sobreposição com a Onda 1.
 date: 2026-12-19
 category: rules
 tags: [impulso, regras-cardinais, onda-2, onda-3, onda-4]

@@ -1,7 +1,8 @@
 ---
 title: "Diagonales de départ et terminales : repérer tôt les retournements de tendance"
 excerpt: Les diagonales sont des biseaux moteurs. Une diagonale de départ ouvre la vague 1 ou la vague A. Une diagonale terminale achève la vague 5 ou la vague C. Les deux autorisent la vague 4 à chevaucher la vague 1, puis se retournent souvent avec vivacité.
-description: Apprenez la structure 5-3-5-3-5 de la diagonale de départ face à la structure 3-3-3-3-3 de la diagonale terminale, pourquoi la vague 4 chevauche la vague 1, et comment se comportent les retournements.
+seoTitle: "Diagonales d'Elliott | Repérer les retournements tôt"
+description: Apprenez la structure 5-3-5-3-5 de la diagonale de départ face à la 3-3-3-3-3 de la diagonale terminale, pourquoi la vague 4 chevauche la vague 1 ensuite.
 date: 2026-12-19
 category: rules
 tags: [diagonale, diagonale-depart, diagonale-terminale, vague-4, retournement]

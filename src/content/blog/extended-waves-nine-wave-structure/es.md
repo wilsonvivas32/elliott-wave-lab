@@ -1,7 +1,8 @@
 ---
 title: "Ondas extendidas: contar la estructura motriz de nueve ondas"
 excerpt: Cuando la Onda 1, 3 o 5 se subdivide en otro cinco, un movimiento motriz imprime nueve ondas en lugar de cinco. Solo una de esas tres ondas puede extenderse, y las tres reglas cardinales siguen decidiendo si el conteo es legal.
-description: Aprende cómo las ondas extendidas de Elliott Wave DNA forman una estructura motriz de nueve ondas, por qué solo una de las Ondas 1, 3 y 5 puede extenderse, y cómo una Onda 3 extendida cambia la entrada de la Onda 5 y la lectura del RSI(13).
+seoTitle: "Ondas extendidas de Elliott | Conteo de nueve ondas"
+description: Aprende cómo las ondas extendidas de Elliott forman una estructura motriz de nueve ondas, por qué solo una de las Ondas 1, 3 y 5 puede extenderse.
 date: 2026-12-20
 category: rules
 tags: [ondas-extendidas, extension, nueve-ondas, impulso, onda-3]

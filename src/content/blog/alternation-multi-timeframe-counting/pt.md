@@ -1,6 +1,7 @@
 ---
 title: "A regra de alternância e a contagem de ondas em vários timeframes"
 excerpt: A Onda 2 e a Onda 4 costumam alternar entre correções bruscas e laterais. Ancore primeiro a contagem em 4H ou 1H, e desça a 5M só para executar a pausa que o timeframe maior já nomeou.
+seoTitle: "Alternância de Elliott | Contagem em vários tempos"
 description: Aprenda a alternância de Elliott entre a Onda 2 e a Onda 4, e como fechar uma contagem de 4H ou 1H antes de usar o gráfico de 5 minutos para executar.
 date: 2026-12-19
 category: trading

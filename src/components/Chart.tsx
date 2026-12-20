@@ -126,6 +126,7 @@ export function Chart({
       className="chart"
       viewBox={`0 0 ${width} ${height}`}
       role="img"
+      aria-label="Elliott Wave practice chart with labeled swing highs and lows"
       onClick={handleClick}
       data-testid="wave-chart"
     >
