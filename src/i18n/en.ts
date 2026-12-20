@@ -436,6 +436,13 @@ export const en = {
     'Yes. The campaign is structured enough for a first serious study of the rules, and the endless drills plus trade simulator are built for repetition. Professionals use the lab to keep invalidation, Fibonacci maps, and impulsive-versus-corrective reads sharp.',
   homeExpand: 'Read more',
   homeCollapse: 'Show less',
+  homeElliottEyebrow: 'Origin',
+  homeElliottName: 'Ralph Nelson Elliott',
+  homeElliottRole: 'Accountant · 1871–1948',
+  homeElliottBio:
+    'Ralph Nelson Elliott was an American accountant. After years of railroad and business work, he studied decades of stock-market charts and described repeating wave patterns in crowd behavior. He published The Wave Principle in 1938. Those patterns are now called Elliott waves.',
+  homeElliottAlt: 'Portrait of Ralph Nelson Elliott',
+  homeElliottCredit: 'Portrait published in 1924. Public domain.',
 } as const
 
 export type MessageKey = keyof typeof en

@@ -206,6 +206,24 @@ export function HomePage({ onCampaign, onDrill, onProgress, onBlog, onContact }:
           ))}
         </div>
       </section>
+
+      <section className="card home-section home-elliott" aria-labelledby="home-elliott-title">
+        <p className="eyebrow">{tx('homeElliottEyebrow')}</p>
+        <div className="home-elliott-layout">
+          <img
+            src="/ralph-nelson-elliott.jpg"
+            alt={tx('homeElliottAlt')}
+            width={160}
+            height={180}
+          />
+          <div>
+            <h2 id="home-elliott-title">{tx('homeElliottName')}</h2>
+            <p className="home-elliott-role">{tx('homeElliottRole')}</p>
+            <p>{tx('homeElliottBio')}</p>
+            <p className="home-elliott-credit">{tx('homeElliottCredit')}</p>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }

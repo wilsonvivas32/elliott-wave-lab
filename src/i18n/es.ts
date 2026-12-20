@@ -438,4 +438,11 @@ export const es: Messages = {
     'Sí. La campaña es lo bastante estructurada para un primer estudio serio de las reglas, y la práctica infinita más el simulador están pensados para la repetición. Los profesionales usan el laboratorio para mantener afiladas la invalidación, los mapas de Fibonacci y la lectura impulsivo frente a correctivo.',
   homeExpand: 'Leer más',
   homeCollapse: 'Mostrar menos',
+  homeElliottEyebrow: 'Origen',
+  homeElliottName: 'Ralph Nelson Elliott',
+  homeElliottRole: 'Contador · 1871–1948',
+  homeElliottBio:
+    'Ralph Nelson Elliott fue un contador estadounidense. Tras años de trabajo ferroviario y empresarial, estudió décadas de gráficos del mercado de valores y describió patrones de ondas que se repetían en el comportamiento de la multitud. Publicó The Wave Principle en 1938. Esos patrones se conocen hoy como ondas de Elliott.',
+  homeElliottAlt: 'Retrato de Ralph Nelson Elliott',
+  homeElliottCredit: 'Retrato publicado en 1924. Dominio público.',
 }

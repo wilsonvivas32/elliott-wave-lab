@@ -438,4 +438,11 @@ export const fr: Messages = {
     'Oui. La campagne est assez structurée pour une première étude sérieuse des règles, et l’entraînement infini plus le simulateur sont faits pour la répétition. Les professionnels utilisent le labo pour garder affûtés l’invalidation, les cartes de Fibonacci et la lecture impulsif versus correctif.',
   homeExpand: 'Lire la suite',
   homeCollapse: 'Réduire',
+  homeElliottEyebrow: 'Origine',
+  homeElliottName: 'Ralph Nelson Elliott',
+  homeElliottRole: 'Comptable · 1871–1948',
+  homeElliottBio:
+    'Ralph Nelson Elliott était un comptable américain. Après des années de travail dans les chemins de fer et les affaires, il étudia des décennies de graphiques boursiers et décrivit des motifs d’ondes qui se répétaient dans le comportement de la foule. Il publia The Wave Principle en 1938. Ces motifs s’appellent aujourd’hui les vagues d’Elliott.',
+  homeElliottAlt: 'Portrait de Ralph Nelson Elliott',
+  homeElliottCredit: 'Portrait publié en 1924. Domaine public.',
 }
